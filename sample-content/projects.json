@@ -1,0 +1,57 @@
+{
+  "_note": "Sample content for Appearance > Typespace Setup > Import sample content. Images come from the Typespace Figma file (sample-content/images). Descriptions are draft copy - the Figma file uses lorem ipsum here - replace them before launch.",
+  "categories": {
+    "brand": { "images": ["category-brand-1.jpg", "category-brand-2.jpg"] },
+    "campaigns": { "images": ["campaigns-omar-3.jpg", "campaigns-awareness-3.jpg"] }
+  },
+  "projects": [
+    {
+      "title": "Omar Hospital",
+      "slug": "omar-hospital",
+      "order": 1,
+      "featured": true,
+      "categories": ["campaigns"],
+      "client": "Omar Hospital",
+      "year": "2024",
+      "author": "Typespace Studios",
+      "services": "Campaign Concept\nEvent Design\nPrint\nSocial",
+      "short_description": "World Health Day and World Heart Day at Omar Hospital — balloon arches, info desks and stage backdrops designed as one system.",
+      "story_heading": "One system for every health day",
+      "story_text": "Each awareness day used to be produced from scratch. We designed a reusable kit — arches, standees, desks and backdrops — re-coloured per cause, so the hospital team can roll out the next day in a week.",
+      "content": "",
+      "images": ["campaigns-omar-1.jpg", "campaigns-omar-2.jpg", "campaigns-omar-3.jpg", "campaigns-omar-4.jpg", "campaigns-omar-5.jpg", "campaigns-omar-6.jpg"]
+    },
+    {
+      "title": "Awareness Months",
+      "slug": "awareness-months",
+      "order": 2,
+      "featured": false,
+      "categories": ["campaigns"],
+      "client": "Omar Hospital",
+      "year": "2024",
+      "author": "Typespace Studios",
+      "services": "Campaign Concept\nEvent Design\nPrint",
+      "short_description": "Pink Care Daily Clinic and a Diabetes Awareness Camp — pledge walls, hanging signage and stage backdrops for two awareness months.",
+      "story_heading": "Making visitors stop and take part",
+      "story_text": "Pledge walls and photo moments turned a waiting area into a place people wanted to join in, and gave the social team content to post the same day.",
+      "content": "",
+      "images": ["campaigns-awareness-1.jpg", "campaigns-awareness-2.jpg", "campaigns-awareness-3.jpg", "campaigns-awareness-4.jpg", "campaigns-awareness-5.jpg", "campaigns-awareness-6.jpg"]
+    },
+    {
+      "title": "DRL",
+      "slug": "drl",
+      "order": 3,
+      "featured": true,
+      "categories": ["brand"],
+      "client": "Document Review Law",
+      "year": "2025",
+      "author": "Typespace Studios",
+      "services": "Brand Strategy\nIdentity\nGuidelines",
+      "short_description": "Identity for Document Review Law — a confident navy-and-green system that works from billboards to event chairs.",
+      "story_heading": "Document Review. Reimagined.",
+      "story_text": "The mark's stepped L carries across signage, digital and print, giving a legal-tech brand a look that feels modern without losing trust.",
+      "content": "",
+      "images": ["brand-drl-2.jpg", "brand-drl-3.jpg", "brand-drl-1.jpg", "brand-drl-4.jpg", "brand-drl-5.jpg", "brand-drl-6.jpg"]
+    }
+  ]
+}

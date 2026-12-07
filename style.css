@@ -1,0 +1,22 @@
+/*
+Theme Name: Typespace Studios Portfolio
+Theme URI: https://typespacestudios.com
+Author: Typespace Studios
+Author URI: https://typespacestudios.com
+Description: Portfolio theme for Typespace Studios, built to match the TS Portfolio Figma file: a sticky phone card on the left, a 708px content column with the hero, stats, a services accordion (one row per project category) and a working contact form, a glass icon rail on the right, and category pages that show each project's details beside its image grid. Projects post type with native fields and a section builder, Elementor Free templates, and no paid plugins required.
+Version: 1.0.0
+Requires at least: 6.3
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: typespace
+Tags: portfolio, dark, two-columns, custom-menu, custom-logo, featured-images, accessibility-ready, translation-ready
+*/
+
+/*
+ * The real styles live in assets/css/:
+ *   tokens.css  — design tokens (generated from design-tokens/tokens.json)
+ *   main.css    — base, layout and components (uses tokens only)
+ * This file only carries the theme header WordPress needs.
+ */

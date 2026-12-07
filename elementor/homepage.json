@@ -1,0 +1,353 @@
+{
+ "version": "0.4",
+ "title": "Typespace — Homepage (Figma: TS — Homepage)",
+ "type": "page",
+ "content": [
+  {
+   "id": "269e0d3",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    }
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "6513270",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "52e6b43",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_brand]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      },
+      {
+       "id": "f2a74de",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_hero text=\"We building {websites} & {brands} that people remember\"]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "0c5c7fd",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    }
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "128b2f3",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "a6a3a45",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_artwork]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "892f902",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    },
+    "css_classes": "ts-el-stats"
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "1818e81",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "d23f082",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_stats items=\"10+ | Year of Experience; 6x | Industry Award\"]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "9531985",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "72",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    },
+    "css_classes": "ts-el-clients"
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "0ed9047",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "5d9dc9f",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_clients]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "81e74ef",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "72",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    },
+    "css_classes": "ts-el-services"
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "36f675c",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "e8e25d9",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_services open_first=\"yes\" label=\"Services\"]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1600a35",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "200",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    },
+    "css_classes": "ts-el-contact"
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "6f03675",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "099950d",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_contact heading=\"If you have a general or project enquiry, please drop me an email or fill the form available now\"]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "page_settings": {
+  "hide_title": "yes"
+ }
+}

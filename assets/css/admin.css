@@ -1,0 +1,53 @@
+/* Typespace Studios Portfolio — admin screens (project editor, project categories, setup page). */
+
+/* Project details box */
+.ts-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.ts-meta .ts-field { margin: 0; }
+.ts-meta .ts-field--textarea,
+.ts-meta .ts-field--richtext,
+.ts-meta .ts-field--lines,
+.ts-meta .ts-field--images { grid-column: 1 / -1; }
+.ts-field__label { display: block; font-weight: 600; margin-bottom: 4px; }
+.ts-meta__note { grid-column: 1 / -1; margin: 0; color: #646970; }
+@media (max-width: 782px) { .ts-meta { grid-template-columns: 1fr; } }
+
+/* Image picker */
+.ts-media__preview { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.ts-media__preview:empty { display: none; }
+.ts-media__preview li { width: 72px; height: 72px; margin: 0; border-radius: 4px; overflow: hidden; background: #f0f0f1; cursor: move; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
+.ts-media[data-multiple="0"] .ts-media__preview li { cursor: default; }
+.ts-media__preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ts-media__ids { max-width: 260px; }
+.ts-media__clear { color: #b32d2e; margin-left: 4px; }
+
+/* Section builder */
+.ts-builder__list { margin: 16px 0; padding: 0; list-style: none; }
+.ts-section { margin: 0 0 8px; border: 1px solid #c3c4c7; border-radius: 4px; background: #fff; }
+.ts-section.is-disabled { opacity: 0.6; }
+.ts-section__bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #f6f7f7; border-radius: 4px; }
+.ts-section.is-open .ts-section__bar { border-bottom: 1px solid #dcdcde; border-radius: 4px 4px 0 0; }
+.ts-section__handle { cursor: move; color: #8c8f94; }
+.ts-section__toggle { flex: 1; display: flex; gap: 10px; align-items: baseline; padding: 6px 4px; border: 0; background: none; text-align: left; cursor: pointer; min-width: 0; }
+.ts-section__toggle::after { content: "\f140"; font: 20px/1 dashicons; margin-left: auto; color: #8c8f94; }
+.ts-section.is-open .ts-section__toggle::after { content: "\f142"; }
+.ts-section__summary { color: #646970; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-section__enabled { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ts-section__bar .button-link { color: #50575e; text-decoration: none; }
+.ts-section__bar .ts-section__remove:hover { color: #b32d2e; }
+.ts-section__body { display: none; padding: 12px 16px 16px; }
+.ts-section.is-open .ts-section__body,
+.no-js .ts-section__body { display: block; }
+.ts-section__body .ts-field { margin: 0 0 14px; }
+.ts-section-placeholder { height: 44px; margin: 0 0 8px; border: 2px dashed #c3c4c7; border-radius: 4px; }
+.ts-builder__add { display: flex; gap: 8px; align-items: center; }
+.ts-richtext { min-height: 120px; }
+
+/* Setup page (Appearance › Typespace Setup) */
+.ts-setup__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; margin-top: 20px; }
+.ts-setup__card { padding: 20px 24px; background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; }
+.ts-setup__card h2 { margin-top: 0; }
+.ts-setup__checks { margin: 0; padding: 0; list-style: none; }
+.ts-setup__checks li { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+.ts-setup__checks .is-done .dashicons { color: #00a32a; }
+.ts-setup__checks .is-todo .dashicons { color: #dba617; }
+.ts-setup__codes code { display: inline-block; margin: 2px 0; }

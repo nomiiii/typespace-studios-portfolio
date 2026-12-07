@@ -1,0 +1,279 @@
+/**
+ * Typespace Studios — design tokens.
+ * GENERATED from design-tokens/tokens.json by tools/build-tokens.py.
+ * Names mirror the Figma variables (Color/brand/primary → --ts-color-brand-primary).
+ * Change brand-wide values here (or in tokens.json + regenerate); every component reads these.
+ */
+:root {
+	/* Primitives (do not use directly in components) */
+	--ts-neutral-0: #000000;
+	--ts-neutral-950: #0A0A0A;
+	--ts-neutral-925: #0F0F0F;
+	--ts-neutral-900: #161616;
+	--ts-neutral-850: #1C1C1C;
+	--ts-neutral-800: #232323;
+	--ts-neutral-700: #2E2E2E;
+	--ts-neutral-600: #515151;
+	--ts-neutral-500: #848081;
+	--ts-neutral-400: #ADADAD;
+	--ts-neutral-300: #C8C8C8;
+	--ts-neutral-200: #E6E6E6;
+	--ts-neutral-50: #FDFDFD;
+	--ts-neutral-white: #FFFFFF;
+	--ts-pink-50: #FCE6F3;
+	--ts-pink-400: #E82AA1;
+	--ts-pink-500: #E0068B;
+	--ts-pink-700: #A80568;
+	--ts-pink-900: #4E0231;
+	--ts-blue-50: #E8F5FB;
+	--ts-blue-400: #45AEE0;
+	--ts-blue-500: #1C9AD6;
+	--ts-blue-700: #1574A1;
+	--ts-blue-900: #0A364B;
+	--ts-lime-500: #CBE11E;
+	--ts-magenta-500: #E11ECB;
+	--ts-cyan-500: #1ECBE1;
+	--ts-green-500: #3DD68C;
+	--ts-amber-500: #F5B544;
+	--ts-red-500: #FF4D5E;
+
+	/* Semantic colours */
+	--ts-color-brand-primary: var(--ts-pink-500);
+	--ts-color-brand-primary-hover: var(--ts-pink-400);
+	--ts-color-brand-primary-pressed: var(--ts-pink-700);
+	--ts-color-brand-secondary: var(--ts-blue-500);
+	--ts-color-brand-secondary-hover: var(--ts-blue-400);
+	--ts-color-background-primary: var(--ts-neutral-925);
+	--ts-color-background-secondary: var(--ts-neutral-900);
+	--ts-color-background-inverse: var(--ts-neutral-white);
+	--ts-color-surface-default: var(--ts-neutral-850);
+	--ts-color-surface-raised: var(--ts-neutral-800);
+	--ts-color-surface-sunken: var(--ts-neutral-950);
+	--ts-color-text-primary: var(--ts-neutral-white);
+	--ts-color-text-secondary: var(--ts-neutral-300);
+	--ts-color-text-muted: var(--ts-neutral-500);
+	--ts-color-text-inverse: var(--ts-neutral-925);
+	--ts-color-text-on-brand: var(--ts-neutral-white);
+	--ts-color-text-accent: var(--ts-pink-400);
+	--ts-color-border-subtle: var(--ts-neutral-800);
+	--ts-color-border-default: var(--ts-neutral-700);
+	--ts-color-border-strong: var(--ts-neutral-600);
+	--ts-color-border-accent: var(--ts-pink-700);
+	--ts-color-interactive-hover: var(--ts-neutral-850);
+	--ts-color-interactive-active: var(--ts-neutral-800);
+	--ts-color-interactive-focus: var(--ts-pink-400);
+	--ts-color-interactive-selected: var(--ts-pink-500);
+	--ts-color-accent-blue: var(--ts-blue-500);
+	--ts-color-accent-lime: var(--ts-lime-500);
+	--ts-color-accent-magenta: var(--ts-magenta-500);
+	--ts-color-accent-cyan: var(--ts-cyan-500);
+	--ts-color-status-success: var(--ts-green-500);
+	--ts-color-status-warning: var(--ts-amber-500);
+	--ts-color-status-error: var(--ts-red-500);
+	--ts-color-brand-primary-rgb: 224, 6, 139;
+	--ts-color-background-primary-rgb: 15, 15, 15;
+
+	/* Aliases used in the brief / README */
+	--ts-color-primary: var(--ts-color-brand-primary);
+	--ts-color-secondary: var(--ts-color-brand-secondary);
+	--ts-color-background: var(--ts-color-background-primary);
+	--ts-color-text: var(--ts-color-text-primary);
+
+	/* 8-point spacing scale (4px = micro only) */
+	--ts-grid-unit: 8px;
+	--ts-space-0: 0px;
+	--ts-space-0-5: 4px;
+	--ts-space-1: 8px;
+	--ts-space-2: 16px;
+	--ts-space-3: 24px;
+	--ts-space-4: 32px;
+	--ts-space-5: 40px;
+	--ts-space-6: 48px;
+	--ts-space-7: 56px;
+	--ts-space-8: 64px;
+	--ts-space-9: 80px;
+	--ts-space-10: 96px;
+	--ts-space-11: 128px;
+
+	/* Radius & borders */
+	--ts-radius-none: 0px;
+	--ts-radius-xs: 4px;
+	--ts-radius-sm: 8px;
+	--ts-radius-md: 16px;
+	--ts-radius-lg: 24px;
+	--ts-radius-full: 999px;
+	--ts-radius-small: var(--ts-radius-sm);
+	--ts-radius-medium: var(--ts-radius-md);
+	--ts-border-hairline: 1px;
+	--ts-border-thick: 2px;
+
+	/* Typography */
+	--ts-font-sans: 'Inter', 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+	--ts-font-display: 'Fraunces', 'Fraunces Variable', ui-serif, Georgia, 'Times New Roman', serif;
+	--ts-font-primary: var(--ts-font-sans);
+	--ts-font-secondary: var(--ts-font-display);
+	--ts-fs-display-xl: clamp(4rem, 2.514rem + 6.095vw, 8rem);
+	--ts-lh-display-xl: 0.9375;
+	--ts-ls-display-xl: -0.02em;
+	--ts-fw-display-xl: 400;
+	--ts-fs-display-l: clamp(3rem, 1.886rem + 4.571vw, 6rem);
+	--ts-lh-display-l: 1;
+	--ts-ls-display-l: -0.02em;
+	--ts-fw-display-l: 400;
+	--ts-fs-display-accent: clamp(3rem, 1.886rem + 4.571vw, 6rem);
+	--ts-lh-display-accent: 1;
+	--ts-ls-display-accent: -0.02em;
+	--ts-fw-display-accent: 400;
+	--ts-fs-heading-h1: clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem);
+	--ts-lh-heading-h1: 1.143;
+	--ts-ls-heading-h1: -0.02em;
+	--ts-fw-heading-h1: 400;
+	--ts-fs-heading-h2: clamp(2rem, 1.629rem + 1.524vw, 3rem);
+	--ts-lh-heading-h2: 1.167;
+	--ts-ls-heading-h2: -0.015em;
+	--ts-fw-heading-h2: 400;
+	--ts-fs-heading-h3: clamp(1.75rem, 1.471rem + 1.143vw, 2.5rem);
+	--ts-lh-heading-h3: 1.2;
+	--ts-ls-heading-h3: -0.01em;
+	--ts-fw-heading-h3: 400;
+	--ts-fs-heading-h4: clamp(1.5rem, 1.314rem + 0.7619vw, 2rem);
+	--ts-lh-heading-h4: 1.25;
+	--ts-ls-heading-h4: -0.01em;
+	--ts-fw-heading-h4: 400;
+	--ts-fs-heading-h5: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+	--ts-lh-heading-h5: 1.333;
+	--ts-ls-heading-h5: -0.005em;
+	--ts-fw-heading-h5: 500;
+	--ts-fs-heading-h6: clamp(1.125rem, 1.079rem + 0.1905vw, 1.25rem);
+	--ts-lh-heading-h6: 1.4;
+	--ts-ls-heading-h6: 0em;
+	--ts-fw-heading-h6: 500;
+	--ts-fs-body-large: clamp(1.125rem, 1.079rem + 0.1905vw, 1.25rem);
+	--ts-lh-body-large: 1.6;
+	--ts-ls-body-large: 0em;
+	--ts-fw-body-large: 400;
+	--ts-fs-body-regular: 1rem;
+	--ts-lh-body-regular: 1.5;
+	--ts-ls-body-regular: 0em;
+	--ts-fw-body-regular: 400;
+	--ts-fs-body-small: 0.875rem;
+	--ts-lh-body-small: 1.429;
+	--ts-ls-body-small: 0em;
+	--ts-fw-body-small: 400;
+	--ts-fs-caption: 0.75rem;
+	--ts-lh-caption: 1.333;
+	--ts-ls-caption: 0.02em;
+	--ts-fw-caption: 400;
+	--ts-fs-label: 0.75rem;
+	--ts-lh-label: 1.333;
+	--ts-ls-label: 0.08em;
+	--ts-fw-label: 500;
+	--ts-fs-navigation: clamp(1rem, 1.046rem + -0.1905vw, 0.875rem);
+	--ts-lh-navigation: 1.429;
+	--ts-ls-navigation: 0.02em;
+	--ts-fw-navigation: 500;
+	--ts-fs-button: 1rem;
+	--ts-lh-button: 1.5;
+	--ts-ls-button: 0em;
+	--ts-fw-button: 600;
+	--ts-fs-project-title: clamp(1.5rem, 1.129rem + 1.524vw, 2.5rem);
+	--ts-lh-project-title: 1.2;
+	--ts-ls-project-title: -0.01em;
+	--ts-fw-project-title: 400;
+	--ts-fs-project-meta: clamp(0.8125rem, 0.7893rem + 0.09524vw, 0.875rem);
+	--ts-lh-project-meta: 1.429;
+	--ts-ls-project-meta: 0.02em;
+	--ts-fw-project-meta: 400;
+	--ts-fs-case-study-heading: clamp(2rem, 1.443rem + 2.286vw, 3.5rem);
+	--ts-lh-case-study-heading: 1.143;
+	--ts-ls-case-study-heading: -0.02em;
+	--ts-fw-case-study-heading: 400;
+	--ts-fs-case-study-eyebrow: 0.75rem;
+	--ts-lh-case-study-eyebrow: 1.333;
+	--ts-ls-case-study-eyebrow: 0.12em;
+	--ts-fw-case-study-eyebrow: 500;
+	--ts-fs-stat-number: clamp(2.5rem, 2.129rem + 1.524vw, 3.5rem);
+	--ts-lh-stat-number: 1;
+	--ts-ls-stat-number: -0.02em;
+	--ts-fw-stat-number: 500;
+
+	/* Layout — desktop defaults (Figma Layout › Desktop 1440) */
+	--ts-breakpoint: 1440px;
+	--ts-grid-columns: 12;
+	--ts-grid-gutter: 24px;
+	--ts-grid-margin: 80px;
+	--ts-container-max: 1280px;
+	--ts-section-spacing: 128px;
+	--ts-header-height: 88px;
+	--ts-container-width: var(--ts-container-max);
+	--ts-page-gutter: var(--ts-grid-margin);
+	--ts-grid-gap: var(--ts-grid-gutter);
+
+	/* Effects & motion */
+	--ts-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+	--ts-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.56);
+	--ts-glow-brand: 0 0 24px rgba(var(--ts-color-brand-primary-rgb), 0.4);
+	--ts-focus-ring: 0 0 0 2px var(--ts-color-interactive-focus);
+	--ts-overlay-media: linear-gradient(180deg, transparent 40%, rgba(var(--ts-color-background-primary-rgb), 0.85));
+	--ts-scrim: rgba(10, 10, 10, 0.72);
+	--ts-duration-fast: 150ms;
+	--ts-duration-base: 300ms;
+	--ts-duration-slow: 500ms;
+	--ts-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Laptop 1280 */
+@media (max-width: 1439px) {
+	:root {
+		--ts-grid-columns: 12;
+		--ts-grid-gutter: 24px;
+		--ts-grid-margin: 48px;
+		--ts-container-max: 1184px;
+		--ts-section-spacing: 96px;
+		--ts-header-height: 80px;
+	}
+}
+
+/* Tablet 768 */
+@media (max-width: 1023px) {
+	:root {
+		--ts-grid-columns: 8;
+		--ts-grid-gutter: 16px;
+		--ts-grid-margin: 32px;
+		--ts-container-max: 704px;
+		--ts-section-spacing: 80px;
+		--ts-header-height: 72px;
+	}
+}
+
+/* Mobile 390 */
+@media (max-width: 767px) {
+	:root {
+		--ts-grid-columns: 4;
+		--ts-grid-gutter: 16px;
+		--ts-grid-margin: 16px;
+		--ts-container-max: 358px;
+		--ts-section-spacing: 64px;
+		--ts-header-height: 64px;
+	}
+}
+
+/* Small mobile 360 */
+@media (max-width: 375px) {
+	:root {
+		--ts-grid-columns: 4;
+		--ts-grid-gutter: 16px;
+		--ts-grid-margin: 16px;
+		--ts-container-max: 328px;
+		--ts-section-spacing: 56px;
+		--ts-header-height: 64px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--ts-duration-fast: 0ms;
+		--ts-duration-base: 0ms;
+		--ts-duration-slow: 0ms;
+	}
+}

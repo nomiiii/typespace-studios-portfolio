@@ -1,0 +1,83 @@
+{
+ "version": "0.4",
+ "title": "Typespace — Project blocks (category layout)",
+ "type": "section",
+ "content": [
+  {
+   "id": "3d9c172",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    }
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "1738f7d",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "6b0d549",
+       "elType": "widget",
+       "settings": {
+        "title": "Campaigns",
+        "header_size": "h1",
+        "align": "center",
+        "typography_typography": "custom",
+        "typography_font_family": "Inter",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 57,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "heading"
+      },
+      {
+       "id": "11e20b8",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_projects category=\"campaigns\" layout=\"blocks\"]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "page_settings": {
+  "hide_title": "yes"
+ }
+}

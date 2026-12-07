@@ -1,0 +1,66 @@
+{
+ "version": "0.4",
+ "title": "Typespace — Stat boxes",
+ "type": "section",
+ "content": [
+  {
+   "id": "892f902",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    },
+    "css_classes": "ts-el-stats"
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "1818e81",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "d23f082",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_stats items=\"10+ | Year of Experience; 6x | Industry Award\"]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "page_settings": {
+  "hide_title": "yes"
+ }
+}

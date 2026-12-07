@@ -1,0 +1,792 @@
+<?php
+/**
+ * Rendering helpers shared by templates, shortcodes and Elementor sections.
+ * Markup mirrors the Figma frames on the "TS — …" pages one-to-one.
+ *
+ * @package Typespace
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/* -------------------------------------------------------------------------
+ * Generic helpers
+ * ---------------------------------------------------------------------- */
+
+/**
+ * URL of a Customizer image, or a bundled default from assets/images.
+ *
+ * @param string $mod      Theme mod holding an attachment ID.
+ * @param string $fallback File in assets/images.
+ * @return string
+ */
+function ts_theme_image_url( $mod, $fallback ) {
+	$id = (int) ts_mod( $mod );
+	if ( $id ) {
+		$url = wp_get_attachment_image_url( $id, 'full' );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	return TS_THEME_URI . '/assets/images/' . $fallback;
+}
+
+/**
+ * Responsive, lazy-loaded attachment image.
+ *
+ * @param int    $attachment_id Attachment ID.
+ * @param string $size          Image size.
+ * @param array  $attrs         Attributes.
+ * @return string
+ */
+function ts_image( $attachment_id, $size = 'large', $attrs = array() ) {
+	if ( ! $attachment_id ) {
+		return '';
+	}
+	$attrs = wp_parse_args(
+		$attrs,
+		array(
+			'loading'  => 'lazy',
+			'decoding' => 'async',
+			'sizes'    => '(max-width: 900px) 100vw, 813px',
+		)
+	);
+	if ( 'eager' === $attrs['loading'] ) {
+		$attrs['fetchpriority'] = 'high';
+	}
+	return wp_get_attachment_image( $attachment_id, $size, false, $attrs );
+}
+
+/**
+ * Paragraphs from plain/limited-HTML text.
+ *
+ * @param string $text Text.
+ * @return string
+ */
+function ts_richtext( $text ) {
+	return wpautop( wp_kses_post( (string) $text ) );
+}
+
+/**
+ * Footer copyright line.
+ *
+ * @return string
+ */
+function ts_copyright() {
+	return str_replace( '{year}', wp_date( 'Y' ), (string) ts_mod( 'ts_footer_copyright' ) );
+}
+
+/**
+ * Whether the current singular post is built with Elementor.
+ *
+ * @param int|null $post_id Post ID.
+ * @return bool
+ */
+function ts_is_elementor_page( $post_id = null ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	if ( ! $post_id || ! defined( 'ELEMENTOR_VERSION' ) ) {
+		return false;
+	}
+	return 'builder' === get_post_meta( $post_id, '_elementor_edit_mode', true );
+}
+
+/**
+ * The TS arrow mark used inside the hero chips (exact Figma path).
+ *
+ * @param string $color Hex colour.
+ * @return string
+ */
+function ts_logo_mark( $color ) {
+	return '<svg class="ts-mark" viewBox="0 0 42 41" width="42" height="41" aria-hidden="true" focusable="false"><path d="M0 0V11.24H21.87L0.07 33.04L7.89 40.86L41.08 7.67L33.48 0.08L0 0Z" fill="' . esc_attr( $color ) . '"/><path d="M30.52 20.43L41.23 31.14V40.86H30.52V20.43Z" fill="' . esc_attr( $color ) . '"/></svg>';
+}
+
+/* -------------------------------------------------------------------------
+ * Shell: left card, icon rail, date/time
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Left sticky card (Figma: phone card with "Available For Work").
+ */
+function ts_side_card() {
+	$badge  = (string) ts_mod( 'ts_card_badge' );
+	$labels = array_slice( ts_lines( ts_mod( 'ts_card_labels' ) ), 0, 3 );
+	$label  = (string) ts_mod( 'ts_card_cta_label' );
+	$url    = ts_resolve_link( (string) ts_mod( 'ts_card_cta_url' ) );
+	?>
+	<aside class="ts-card-panel" aria-label="<?php esc_attr_e( 'Studio card', 'typespace' ); ?>">
+		<div class="ts-card-panel__inner">
+			<?php if ( $badge ) : ?>
+				<p class="ts-card-panel__badge"><span class="ts-dot" aria-hidden="true"></span><?php echo esc_html( $badge ); ?></p>
+			<?php endif; ?>
+			<div class="ts-phone" aria-hidden="true">
+				<div class="ts-phone__screen">
+					<div class="ts-phone__status">
+						<span>9:41</span>
+						<span class="ts-phone__island"><span></span></span>
+						<span class="ts-phone__signal"><i></i><i></i><i></i><i></i></span>
+					</div>
+					<img class="ts-phone__art" src="<?php echo esc_url( ts_theme_image_url( 'ts_card_image', 'phone-art.png' ) ); ?>" alt="" width="184" height="184" decoding="async">
+					<div class="ts-phone__actions">
+						<?php echo ts_get_icon( 'star', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo ts_get_icon( 'quote', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo ts_get_icon( 'send', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<span class="ts-phone__spacer"></span>
+						<?php echo ts_get_icon( 'layers', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</div>
+				</div>
+				<?php foreach ( $labels as $i => $text ) : ?>
+					<span class="ts-float-label ts-float-label--<?php echo (int) $i + 1; ?>"><?php echo esc_html( $text ); ?></span>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( $label && $url ) : ?>
+				<div class="ts-card-panel__footer">
+					<a class="ts-card-panel__cta" href="<?php echo esc_url( $url ); ?>">
+						<span class="ts-card-panel__arrow" aria-hidden="true"><?php echo ts_get_icon( 'arrow-up-right', array( 'size' => 14 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<span class="ts-card-panel__label"><?php echo esc_html( $label ); ?></span>
+					</a>
+				</div>
+			<?php endif; ?>
+		</div>
+	</aside>
+	<?php
+}
+
+/**
+ * Pick an icon for a rail item: a CSS class "icon-<name>" on the menu item wins,
+ * otherwise guess from the link title.
+ *
+ * @param string   $title   Title.
+ * @param string[] $classes Menu item classes.
+ * @return string
+ */
+function ts_rail_icon( $title, $classes = array() ) {
+	foreach ( (array) $classes as $class ) {
+		if ( 0 === strpos( $class, 'icon-' ) ) {
+			return substr( $class, 5 );
+		}
+	}
+	$title = strtolower( $title );
+	$map   = array(
+		'home'     => 'home',
+		'about'    => 'user',
+		'work'     => 'briefcase',
+		'project'  => 'briefcase',
+		'portfol'  => 'briefcase',
+		'service'  => 'sparkle',
+		'client'   => 'eye',
+		'categor'  => 'layers',
+		'journal'  => 'pen',
+		'blog'     => 'pen',
+		'contact'  => 'send',
+	);
+	foreach ( $map as $needle => $icon ) {
+		if ( false !== strpos( $title, $needle ) ) {
+			return $icon;
+		}
+	}
+	return 'sparkle';
+}
+
+/**
+ * Items for the icon rail: the "Primary" menu, or sensible defaults.
+ *
+ * @return array[] Each: title, url, icon, current.
+ */
+function ts_rail_items() {
+	$items     = array();
+	$locations = get_nav_menu_locations();
+	if ( ! empty( $locations['primary'] ) ) {
+		$menu_items = wp_get_nav_menu_items( $locations['primary'] );
+		if ( $menu_items ) {
+			_wp_menu_item_classes_by_context( $menu_items );
+			foreach ( $menu_items as $item ) {
+				if ( (int) $item->menu_item_parent ) {
+					continue;
+				}
+				$items[] = array(
+					'title'   => $item->title,
+					'url'     => $item->url,
+					'icon'    => ts_rail_icon( $item->title, $item->classes ),
+					'current' => in_array( 'current-menu-item', (array) $item->classes, true ),
+				);
+			}
+		}
+	}
+	if ( ! $items ) {
+		$items = array(
+			array( 'title' => __( 'Home', 'typespace' ), 'url' => home_url( '/' ), 'icon' => 'home', 'current' => is_front_page() ),
+			array( 'title' => __( 'Services', 'typespace' ), 'url' => home_url( '/#services' ), 'icon' => 'sparkle', 'current' => false ),
+			array( 'title' => __( 'Work', 'typespace' ), 'url' => get_post_type_archive_link( 'project' ), 'icon' => 'briefcase', 'current' => is_post_type_archive( 'project' ) || is_tax( 'project_category' ) ),
+			array( 'title' => __( 'Contact', 'typespace' ), 'url' => home_url( '/#contact' ), 'icon' => 'send', 'current' => false ),
+		);
+	}
+	return apply_filters( 'ts_rail_items', $items );
+}
+
+/**
+ * Right-hand glass icon rail + back-to-top (Figma: vertical nav at x 1816).
+ */
+function ts_rail() {
+	?>
+	<nav class="ts-rail" aria-label="<?php esc_attr_e( 'Primary', 'typespace' ); ?>">
+		<ul class="ts-rail__list" role="list">
+			<?php foreach ( ts_rail_items() as $item ) : ?>
+				<li>
+					<a class="ts-rail__link<?php echo $item['current'] ? ' is-current' : ''; ?>" href="<?php echo esc_url( $item['url'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>>
+						<?php echo ts_get_icon( $item['icon'] ? $item['icon'] : 'sparkle', array( 'size' => 16 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<span class="ts-rail__tip"><?php echo esc_html( $item['title'] ); ?></span>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+		<a class="ts-rail__top" href="#top" data-ts-back-top>
+			<?php echo ts_get_icon( 'arrow-up', array( 'size' => 14 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<span class="screen-reader-text"><?php esc_html_e( 'Back to top', 'typespace' ); ?></span>
+		</a>
+	</nav>
+	<?php
+}
+
+/**
+ * Date and time, top right (server-rendered; main.js keeps it ticking).
+ *
+ * @return string
+ */
+function ts_clock() {
+	if ( ! ts_mod( 'ts_show_clock' ) ) {
+		return '';
+	}
+	$tz  = wp_timezone();
+	$now = new DateTime( 'now', $tz );
+	return sprintf(
+		'<p class="ts-clock" data-ts-clock data-offset="%1$d"><span data-ts-clock-date>%2$s</span><time data-ts-clock-time datetime="%3$s">%4$s</time></p>',
+		(int) ( $tz->getOffset( $now ) / 60 ),
+		esc_html( wp_date( 'D, M j', $now->getTimestamp() ) ),
+		esc_attr( $now->format( 'c' ) ),
+		esc_html( $now->format( 'H:i' ) )
+	);
+}
+
+/* -------------------------------------------------------------------------
+ * Homepage pieces
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Studio name block (round logo + name + tagline).
+ */
+function ts_brand_block() {
+	$icon = get_site_icon_url( 96 );
+	?>
+	<a class="ts-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+		<span class="ts-brand__logo">
+			<?php if ( has_custom_logo() ) : ?>
+				<?php echo wp_get_attachment_image( (int) get_theme_mod( 'custom_logo' ), 'thumbnail', false, array( 'alt' => '' ) ); ?>
+			<?php elseif ( $icon ) : ?>
+				<img src="<?php echo esc_url( $icon ); ?>" alt="" width="48" height="48">
+			<?php else : ?>
+				<?php echo ts_logo_mark( '#0F0F0F' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+			<?php endif; ?>
+		</span>
+		<span class="ts-brand__text">
+			<span class="ts-brand__name"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+			<?php if ( ts_mod( 'ts_brand_tagline' ) ) : ?>
+				<span class="ts-brand__tagline"><?php echo esc_html( ts_mod( 'ts_brand_tagline' ) ); ?></span>
+			<?php endif; ?>
+		</span>
+	</a>
+	<?php
+}
+
+/**
+ * Hero heading with glass chips: "{word}" → chip with the TS arrow.
+ *
+ * @param string $text Heading text.
+ * @return string HTML.
+ */
+function ts_hero_heading_html( $text ) {
+	$text  = esc_html( (string) $text );
+	$index = 0;
+	return preg_replace_callback(
+		'/\{([^{}]+)\}/',
+		static function ( $m ) use ( &$index ) {
+			++$index;
+			$color = 0 === $index % 2 ? '#DF068A' : '#1B98D5';
+			return '<span class="ts-chip-word ts-chip-word--' . ( 0 === $index % 2 ? 'pink' : 'blue' ) . '">' . ts_logo_mark( $color ) . '<em>' . $m[1] . '</em></span>';
+		},
+		$text
+	);
+}
+
+/**
+ * Split "10+" into number + superscript suffix (Figma: Bai Jamjuree 50 / 41).
+ *
+ * @param string $value Value.
+ * @return string HTML.
+ */
+function ts_stat_value_html( $value ) {
+	if ( preg_match( '/^([\d.,]+)(\D*)$/u', trim( $value ), $m ) ) {
+		return esc_html( $m[1] ) . ( '' !== $m[2] ? '<sup>' . esc_html( $m[2] ) . '</sup>' : '' );
+	}
+	return esc_html( $value );
+}
+
+/**
+ * Stat boxes.
+ *
+ * @param string $lines "value | label" lines.
+ * @return string
+ */
+function ts_stats_html( $lines ) {
+	$pairs = ts_parse_pairs( $lines );
+	if ( ! $pairs ) {
+		return '';
+	}
+	$html = '<dl class="ts-stats">';
+	foreach ( $pairs as $pair ) {
+		$html .= '<div class="ts-stat"><dt class="ts-stat__label">' . esc_html( $pair['label'] ) . '</dt><dd class="ts-stat__value">' . ts_stat_value_html( $pair['value'] ) . '</dd></div>';
+	}
+	return $html . '</dl>';
+}
+
+/**
+ * Client logo IDs (Appearance › Typespace Setup).
+ *
+ * @return int[]
+ */
+function ts_client_logo_ids() {
+	return ts_parse_ids( get_option( 'ts_client_logos', '' ) );
+}
+
+/**
+ * "Our Clients" block. Hidden when there are no logos.
+ *
+ * @return string
+ */
+function ts_clients_html() {
+	$ids = ts_client_logo_ids();
+	if ( ! $ids ) {
+		return '';
+	}
+	$html = '<div class="ts-clients"><h2 class="ts-clients__title">' . ts_get_icon( 'eye', array( 'size' => 18 ) ) . esc_html( ts_mod( 'ts_clients_heading' ) ) . '</h2><ul class="ts-clients__list" role="list">';
+	foreach ( $ids as $id ) {
+		$html .= '<li>' . wp_get_attachment_image( $id, 'medium', false, array( 'loading' => 'lazy', 'class' => 'ts-clients__logo' ) ) . '</li>';
+	}
+	return $html . '</ul></div>';
+}
+
+/**
+ * Services accordion: one row per category (Figma: BRAND, CAMPAIGNS, …).
+ *
+ * Without JavaScript every row is open, so nothing is hidden.
+ *
+ * @param array $args first_open (bool), label (string), level (h2|h3).
+ * @return string
+ */
+function ts_services_accordion( $args = array() ) {
+	static $instance = 0;
+	++$instance;
+	$args  = wp_parse_args(
+		$args,
+		array(
+			'first_open' => (bool) ts_mod( 'ts_services_first_open' ),
+			'label'      => (string) ts_mod( 'ts_services_label' ),
+			'level'      => 'h3',
+		)
+	);
+	$terms = ts_get_service_categories();
+	if ( ! $terms ) {
+		return '';
+	}
+	$level = in_array( $args['level'], array( 'h2', 'h3', 'h4' ), true ) ? $args['level'] : 'h3';
+	ob_start();
+	?>
+	<div class="ts-services" data-ts-accordion>
+		<?php if ( $args['label'] ) : ?>
+			<p class="ts-pill-label"><?php echo ts_get_icon( 'sparkle', array( 'size' => 14 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $args['label'] ); ?></p>
+		<?php endif; ?>
+		<ul class="ts-acc" role="list">
+			<?php
+			foreach ( $terms as $i => $term ) :
+				$uid      = 'ts-acc-' . $instance . '-' . $term->term_id;
+				$open     = $args['first_open'] && 0 === $i;
+				$images   = array_slice( ts_parse_ids( get_term_meta( $term->term_id, 'ts_images', true ) ), 0, 2 );
+				$tags     = ts_lines( get_term_meta( $term->term_id, 'ts_tags', true ) );
+				$services = ts_lines( get_term_meta( $term->term_id, 'ts_services', true ) );
+				$link     = get_term_link( $term );
+				?>
+				<li class="ts-acc__item<?php echo $open ? ' is-open' : ''; ?>">
+					<div class="ts-acc__head">
+						<<?php echo esc_html( $level ); ?> class="ts-acc__title">
+							<a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $term->name ); ?><?php echo ts_get_icon( 'arrow-up-right', array( 'size' => 20, 'class' => 'ts-acc__arrow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+						</<?php echo esc_html( $level ); ?>>
+						<button class="ts-acc__toggle" type="button" aria-expanded="<?php echo $open ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $uid ); ?>">
+							<span class="screen-reader-text">
+								<?php
+								/* translators: %s: category name. */
+								printf( esc_html__( 'Details: %s', 'typespace' ), esc_html( $term->name ) );
+								?>
+							</span>
+							<span class="ts-acc__icon" aria-hidden="true"></span>
+						</button>
+					</div>
+					<div class="ts-acc__panel" id="<?php echo esc_attr( $uid ); ?>">
+						<div class="ts-acc__inner">
+							<?php if ( $images ) : ?>
+								<a class="ts-acc__media<?php echo count( $images ) > 1 ? ' ts-acc__media--pair' : ''; ?>" href="<?php echo esc_url( $link ); ?>" tabindex="-1" aria-hidden="true">
+									<?php foreach ( $images as $image ) : ?>
+										<span class="ts-acc__frame"><?php echo ts_image( $image, 'ts-16x9', array( 'sizes' => '(max-width: 767px) 92vw, 468px', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+									<?php endforeach; ?>
+								</a>
+							<?php endif; ?>
+							<?php if ( $tags ) : ?>
+								<ul class="ts-tags" role="list">
+									<?php foreach ( $tags as $tag ) : ?>
+										<li class="ts-tag"><?php echo esc_html( $tag ); ?></li>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+							<?php if ( $services ) : ?>
+								<ul class="ts-dots" role="list">
+									<?php foreach ( $services as $service ) : ?>
+										<li><?php echo esc_html( $service ); ?></li>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+						</div>
+					</div>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * Footer statement: "design with a pulse" with the 3D objects.
+ *
+ * @param string $align left (homepage column) | center (category pages).
+ * @return string
+ */
+function ts_footer_statement( $align = 'left' ) {
+	$w1 = (string) ts_mod( 'ts_footer_word1' );
+	$w2 = (string) ts_mod( 'ts_footer_word2' );
+	$w3 = (string) ts_mod( 'ts_footer_word3' );
+	if ( '' === trim( $w1 . $w2 . $w3 ) ) {
+		return '';
+	}
+	$img = TS_THEME_URI . '/assets/images/';
+	return sprintf(
+		'<p class="ts-statement ts-statement--%1$s"><span class="ts-statement__w1">%2$s</span> <span class="ts-statement__w2">%3$s</span> <span class="ts-statement__w3">%4$s</span><img class="ts-statement__obj ts-statement__obj--a" src="%5$s" alt="" width="123" height="123" loading="lazy"><img class="ts-statement__obj ts-statement__obj--b" src="%6$s" alt="" width="174" height="174" loading="lazy"></p>',
+		esc_attr( $align ),
+		esc_html( $w1 ),
+		esc_html( $w2 ),
+		esc_html( $w3 ),
+		esc_url( $img . 'footer-magnifier.png' ),
+		esc_url( $img . 'footer-cloud.png' )
+	);
+}
+
+/**
+ * Social icon links.
+ *
+ * @return string
+ */
+function ts_social_links() {
+	$items = '';
+	foreach ( ts_social_networks() as $key => $label ) {
+		$url = (string) ts_mod( 'ts_social_' . $key );
+		if ( ! $url ) {
+			continue;
+		}
+		$items .= sprintf(
+			'<li><a href="%1$s" target="_blank" rel="noopener me">%2$s<span class="screen-reader-text">%3$s</span></a></li>',
+			esc_url( $url ),
+			ts_get_icon( 'x' === $key ? 'x-social' : $key, array( 'size' => 16 ) ),
+			esc_html( $label )
+		);
+	}
+	return $items ? '<ul class="ts-social" role="list">' . $items . '</ul>' : '';
+}
+
+/* -------------------------------------------------------------------------
+ * Projects (category pages, Figma "TS — Campaigns" etc.)
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Project-list query.
+ *
+ * @param array $args category (slug list), limit, featured, exclude.
+ * @return WP_Post[]
+ */
+function ts_get_projects( $args = array() ) {
+	$args  = wp_parse_args(
+		$args,
+		array(
+			'category' => '',
+			'limit'    => 0,
+			'featured' => false,
+			'exclude'  => array(),
+		)
+	);
+	$query = array(
+		'post_type'      => 'project',
+		'post_status'    => 'publish',
+		'posts_per_page' => $args['limit'] > 0 ? (int) $args['limit'] : 100,
+		'orderby'        => array( 'menu_order' => 'ASC', 'date' => 'DESC' ),
+		'no_found_rows'  => true,
+		'post__not_in'   => array_map( 'absint', (array) $args['exclude'] ),
+	);
+	if ( $args['category'] ) {
+		$query['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+			array(
+				'taxonomy' => 'project_category',
+				'field'    => 'slug',
+				'terms'    => array_map( 'sanitize_title', explode( ',', $args['category'] ) ),
+			),
+		);
+	}
+	if ( $args['featured'] ) {
+		$query['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+			array(
+				'key'   => '_ts_featured',
+				'value' => '1',
+			),
+		);
+	}
+	return get_posts( apply_filters( 'ts_projects_query_args', $query, $args ) );
+}
+
+/**
+ * Share links for a project (Figma: four icons under the details).
+ *
+ * @param int $post_id Post ID.
+ * @return string
+ */
+function ts_share_links( $post_id ) {
+	$url   = rawurlencode( get_permalink( $post_id ) );
+	$title = rawurlencode( get_the_title( $post_id ) );
+	$links = array(
+		array( 'facebook', __( 'Share on Facebook', 'typespace' ), 'https://www.facebook.com/sharer/sharer.php?u=' . $url ),
+		array( 'x-social', __( 'Share on X', 'typespace' ), 'https://x.com/intent/post?url=' . $url . '&text=' . $title ),
+		array( 'linkedin', __( 'Share on LinkedIn', 'typespace' ), 'https://www.linkedin.com/sharing/share-offsite/?url=' . $url ),
+	);
+	$html = '<ul class="ts-share" role="list">';
+	foreach ( $links as $link ) {
+		$html .= sprintf( '<li><a href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text">%3$s</span></a></li>', esc_url( $link[2] ), ts_get_icon( $link[0], array( 'size' => 16 ) ), esc_html( $link[1] ) );
+	}
+	$html .= sprintf(
+		'<li><a href="%1$s" data-ts-copy>%2$s<span class="screen-reader-text">%3$s</span></a></li>',
+		esc_url( get_permalink( $post_id ) ),
+		ts_get_icon( 'link', array( 'size' => 16 ) ),
+		esc_html__( 'Copy link', 'typespace' )
+	);
+	return $html . '</ul>';
+}
+
+/**
+ * A group of up to three images: two side by side, one wide (Figma 402+402 / 813).
+ *
+ * @param int[] $ids   Attachment IDs (max 3 used).
+ * @param bool  $eager Load the first image eagerly.
+ * @return string
+ */
+function ts_image_group( $ids, $eager = false ) {
+	$ids = array_slice( $ids, 0, 3 );
+	if ( ! $ids ) {
+		return '';
+	}
+	$html = '<div class="ts-imgs ts-imgs--' . count( $ids ) . '" data-ts-lightbox-group>';
+	foreach ( $ids as $i => $id ) {
+		$wide  = ( 2 === $i ) || ( 1 === count( $ids ) );
+		$html .= sprintf(
+			'<a class="ts-imgs__item%1$s" href="%2$s" data-ts-lightbox>%3$s</a>',
+			$wide ? ' ts-imgs__item--wide' : '',
+			esc_url( wp_get_attachment_image_url( $id, 'full' ) ),
+			ts_image(
+				$id,
+				$wide ? 'ts-16x9' : 'ts-square',
+				array(
+					'sizes'   => $wide ? '(max-width: 900px) 100vw, 813px' : '(max-width: 600px) 50vw, 402px',
+					'loading' => $eager && 0 === $i ? 'eager' : 'lazy',
+				)
+			)
+		);
+	}
+	return $html . '</div>';
+}
+
+/**
+ * Project showcase block: details on the left, image groups and story on the right.
+ * Used on category pages, the work archive and the top of each project page.
+ *
+ * @param WP_Post $project Project.
+ * @param array   $args    level (h1|h2), eager (bool), link_title (bool).
+ * @return string
+ */
+function ts_project_showcase( $project, $args = array() ) {
+	$args    = wp_parse_args(
+		$args,
+		array(
+			'level'      => 'h2',
+			'eager'      => false,
+			'link_title' => true,
+		)
+	);
+	$id      = $project->ID;
+	$level   = in_array( $args['level'], array( 'h1', 'h2', 'h3' ), true ) ? $args['level'] : 'h2';
+	$images  = ts_project_gallery_ids( $id );
+	$thumb   = ts_project_thumbnail_id( $id );
+	if ( ! $images && $thumb ) {
+		$images = array( $thumb );
+	}
+	$details = array(
+		__( 'Client', 'typespace' ) => ts_project_meta( $id, 'client' ),
+		__( 'Year', 'typespace' )   => ts_project_meta( $id, 'year' ),
+		__( 'Author', 'typespace' ) => ts_project_meta( $id, 'author' ),
+	);
+	$heading = ts_project_meta( $id, 'story_heading' );
+	$story   = ts_project_meta( $id, 'story_text' );
+	$ext     = ts_project_meta( $id, 'external_url' );
+	ob_start();
+	?>
+	<article class="ts-showcase" id="project-<?php echo (int) $id; ?>">
+		<div class="ts-showcase__info">
+			<div class="ts-showcase__sticky">
+				<<?php echo esc_html( $level ); ?> class="ts-showcase__title">
+					<?php if ( $args['link_title'] ) : ?>
+						<a href="<?php echo esc_url( get_permalink( $id ) ); ?>"><?php echo esc_html( get_the_title( $id ) ); ?></a>
+					<?php else : ?>
+						<?php echo esc_html( get_the_title( $id ) ); ?>
+					<?php endif; ?>
+				</<?php echo esc_html( $level ); ?>>
+				<?php $desc = ts_project_meta( $id, 'short_description' ); ?>
+				<?php if ( $desc ) : ?>
+					<p class="ts-showcase__desc"><?php echo esc_html( $desc ); ?></p>
+				<?php endif; ?>
+				<?php if ( array_filter( $details ) ) : ?>
+					<dl class="ts-showcase__meta">
+						<?php foreach ( $details as $label => $value ) : ?>
+							<?php if ( $value ) : ?>
+								<div><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( $value ); ?></dd></div>
+							<?php endif; ?>
+						<?php endforeach; ?>
+					</dl>
+				<?php endif; ?>
+				<?php if ( $ext ) : ?>
+					<a class="ts-text-link" href="<?php echo esc_url( $ext ); ?>" target="_blank" rel="noopener"><?php echo esc_html( ts_project_meta( $id, 'external_label' ) ? ts_project_meta( $id, 'external_label' ) : __( 'Visit live site', 'typespace' ) ); ?><?php echo ts_get_icon( 'arrow-up-right', array( 'size' => 14 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				<?php endif; ?>
+				<?php echo ts_share_links( $id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</div>
+		</div>
+		<div class="ts-showcase__media">
+			<?php
+			echo ts_image_group( array_slice( $images, 0, 3 ), $args['eager'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			if ( $heading || $story ) :
+				?>
+				<div class="ts-showcase__story">
+					<?php if ( $heading ) : ?>
+						<h3 class="ts-showcase__story-title"><?php echo esc_html( $heading ); ?></h3>
+					<?php endif; ?>
+					<?php if ( $story ) : ?>
+						<div class="ts-showcase__story-text"><?php echo ts_richtext( $story ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+					<?php endif; ?>
+				</div>
+				<?php
+			endif;
+			foreach ( array_chunk( array_slice( $images, 3 ), 3 ) as $group ) {
+				echo ts_image_group( $group ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			?>
+		</div>
+	</article>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * Page header used on category / archive pages (Figma: centred title + breadcrumb).
+ *
+ * @param string  $title  Title.
+ * @param array[] $crumbs Each [label, url|null].
+ * @param string  $tag    Heading tag.
+ */
+function ts_page_heading( $title, $crumbs = array(), $tag = 'h1' ) {
+	?>
+	<header class="ts-page-head">
+		<<?php echo esc_html( $tag ); ?> class="ts-page-head__title"><?php echo esc_html( $title ); ?></<?php echo esc_html( $tag ); ?>>
+		<?php if ( $crumbs ) : ?>
+			<nav class="ts-crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'typespace' ); ?>">
+				<ol role="list">
+					<?php foreach ( $crumbs as $i => $crumb ) : ?>
+						<li>
+							<?php if ( ! empty( $crumb[1] ) ) : ?>
+								<a href="<?php echo esc_url( $crumb[1] ); ?>"><?php echo esc_html( $crumb[0] ); ?></a>
+							<?php else : ?>
+								<span aria-current="page"><?php echo esc_html( $crumb[0] ); ?></span>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+			</nav>
+		<?php endif; ?>
+	</header>
+	<?php
+}
+
+/**
+ * Project card (related projects).
+ *
+ * @param WP_Post $project Project.
+ * @return string
+ */
+function ts_project_card( $project ) {
+	$id    = $project->ID;
+	$thumb = ts_project_thumbnail_id( $id );
+	$meta  = array_filter( array( ts_project_category_label( $id ), ts_project_meta( $id, 'year' ) ) );
+	ob_start();
+	?>
+	<article class="ts-card">
+		<a class="ts-card__link" href="<?php echo esc_url( get_permalink( $id ) ); ?>">
+			<span class="ts-card__media"><?php echo $thumb ? ts_image( $thumb, 'ts-4x3', array( 'sizes' => '(max-width: 767px) 100vw, 270px', 'alt' => '' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+			<?php if ( $meta ) : ?>
+				<span class="ts-card__meta"><?php echo esc_html( implode( ' · ', $meta ) ); ?></span>
+			<?php endif; ?>
+			<span class="ts-card__title"><?php echo esc_html( get_the_title( $id ) ); ?><?php echo ts_get_icon( 'arrow-up-right', array( 'size' => 14 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+		</a>
+	</article>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * Grid of project cards.
+ *
+ * @param WP_Post[] $projects Projects.
+ * @return string
+ */
+function ts_project_grid( $projects ) {
+	if ( ! $projects ) {
+		return '';
+	}
+	$html = '<ul class="ts-card-grid" role="list">';
+	foreach ( $projects as $project ) {
+		$html .= '<li>' . ts_project_card( $project ) . '</li>';
+	}
+	return $html . '</ul>';
+}
+
+/**
+ * Which Figma layout the current view uses: "shell" (phone card + column) or "wide".
+ *
+ * @return string
+ */
+function ts_layout() {
+	$layout = 'shell';
+	if ( is_post_type_archive( 'project' ) || is_tax( 'project_category' ) || is_singular( 'project' ) || is_404() ) {
+		$layout = 'wide';
+	}
+	if ( is_page_template( 'page-templates/full-width.php' ) ) {
+		$layout = 'wide';
+	}
+	return apply_filters( 'ts_layout', $layout );
+}

@@ -1,0 +1,65 @@
+{
+ "version": "0.4",
+ "title": "Typespace — Sticker + ribbon",
+ "type": "section",
+ "content": [
+  {
+   "id": "0c5c7fd",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    }
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "128b2f3",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "a6a3a45",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_artwork]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "page_settings": {
+  "hide_title": "yes"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "version": "0.4",
+ "title": "Typespace — Logo + hero",
+ "type": "section",
+ "content": [
+  {
+   "id": "269e0d3",
+   "elType": "section",
+   "settings": {
+    "gap": "no",
+    "layout": "boxed",
+    "margin": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    }
+   },
+   "isInner": false,
+   "elements": [
+    {
+     "id": "6513270",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "52e6b43",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_brand]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      },
+      {
+       "id": "f2a74de",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[ts_hero text=\"We building {websites} & {brands} that people remember\"]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "page_settings": {
+  "hide_title": "yes"
+ }
+}
