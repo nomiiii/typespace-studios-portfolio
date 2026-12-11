@@ -1004,7 +1004,7 @@ body { background: #0f0f0f; }
 	font-size: 2rem;                    /* 32 / 57 */
 	line-height: 1.78;
 	font-weight: 400;
-	text-transform: lowercase;
+	text-transform: uppercase;
 }
 .tax-project_category .ts-showcase__desc { margin-top: 24px; font-size: 17px; line-height: 28.6px; }
 .tax-project_category .ts-showcase__meta,
@@ -1012,3 +1012,81 @@ body { background: #0f0f0f; }
 .tax-project_category .ts-showcase__story { display: none; }
 .tax-project_category .ts-showcase + .ts-showcase { margin-top: 80px; padding-top: 0; border-top: 0; }
 .tax-project_category .ts-showcase__media { gap: 9px; }
+
+/* Project galleries follow each image's own shape (v1.3.0). */
+.ts-imgs--flow .ts-imgs__item { aspect-ratio: auto; }
+.ts-imgs--flow .ts-imgs__item img { height: 100%; }
+@media (max-width: 600px) {
+	.ts-imgs--flow { grid-template-columns: 1fr 1fr; }
+	.ts-imgs--flow .ts-imgs__item,
+	.ts-imgs--flow .ts-imgs__item--wide { aspect-ratio: auto; }
+}
+
+/* Category header and project text as in the Figma category frames. */
+.tax-project_category .ts-page-head__title { text-transform: uppercase; }
+.tax-project_category .ts-crumbs { text-transform: uppercase; }
+.tax-project_category .ts-showcases__intro { display: none; }
+.ts-showcase__services { margin-top: 40px; }
+.ts-showcase__services-title {
+	margin: 0 0 16px;
+	font-size: 2rem;
+	line-height: 1.78;
+	font-weight: 400;
+	text-transform: uppercase;
+}
+.ts-showcase__services p { margin: 0; font-size: 17px; line-height: 28.6px; color: var(--ts-text-meta, rgba(255,255,255,.56)); }
+
+/* Full-width results layout (Figma "Performances" / "Film & Motion"). */
+.ts-showcase--wide { display: block; max-width: 1290px; margin-inline: auto; }
+.ts-showcase--wide .ts-showcase__desc { margin-top: 8px; }
+.ts-wide__pills {
+	display: grid;
+	grid-template-columns: repeat(var(--ts-cols, 2), 1fr);
+	gap: 8px;
+	margin: 40px 0 55px;
+	padding: 0;
+	list-style: none;
+}
+.ts-wide__pills li {
+	padding: 6px 16px;
+	border: 1px solid rgba(255,255,255,.12);
+	border-radius: 999px;
+	background: rgba(255,255,255,.06);
+	text-align: center;
+	font-size: 20px;
+	line-height: 1.4;
+}
+.ts-wide { display: grid; gap: 32px; }
+.ts-wide__row { display: grid; gap: 16px; }
+.ts-wide__row--split { grid-template-columns: 342fr 916fr; gap: 32px; align-items: start; }
+.ts-wide__row--portraits { grid-template-columns: repeat(3, 342px); justify-content: space-between; }
+.ts-wide__side { display: grid; gap: 16px; }
+.ts-wide__img { display: block; overflow: hidden; border-radius: 6px; background: var(--ts-ink-raised, #1a1a1a); }
+.ts-wide__img img { display: block; width: 100%; height: auto; }
+.ts-statcards {
+	display: grid;
+	grid-template-columns: repeat(var(--ts-cols, 3), 1fr);
+	gap: 12px;
+	margin: 0;
+}
+.ts-statcard {
+	padding: 16px;
+	border: 1px solid rgba(255,255,255,.12);
+	border-radius: 12px;
+	background: rgba(255,255,255,.04);
+}
+.ts-statcard dt { font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.72); }
+.ts-statcard dd { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 600; }
+@media (max-width: 900px) {
+	.ts-wide__row--split { grid-template-columns: 1fr; }
+	.ts-wide__row--split .ts-wide__img--portrait { max-width: 342px; }
+	.ts-wide__row--portraits { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+	.ts-wide__pills li { font-size: 15px; }
+	.ts-statcards { grid-template-columns: 1fr 1fr; }
+	.ts-statcard dd { font-size: 20px; }
+}
+
+@media (min-width: 1025px) {
+	.tax-project_category .ts-page-head { margin-bottom: 230px; }
+	.tax-project_category.term-brand .ts-page-head { margin-bottom: 110px; }
+}

@@ -30,7 +30,11 @@ ts_page_heading(
 	<?php
 	if ( have_posts() ) {
 		foreach ( $wp_query->posts as $ts_i => $ts_project ) {
-			echo ts_project_showcase( $ts_project, array( 'eager' => 0 === $ts_i ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			if ( in_array( $ts_term->slug, ts_wide_layout_categories(), true ) ) {
+				echo ts_project_showcase_wide( $ts_project, array( 'eager' => 0 === $ts_i ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			} else {
+				echo ts_project_showcase( $ts_project, array( 'eager' => 0 === $ts_i ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
 		}
 		get_template_part( 'template-parts/pagination' );
 	} else {
