@@ -1200,3 +1200,10 @@ body, p, li, dd, dt, input, textarea, .ts-showcase__desc { font-weight: 400; }
 @media (max-width: 1024px) {
 	.ts-backlink, .tax-project_category.term-brand .ts-backlink { margin: -16px auto 40px; }
 }
+
+/* "design with a pulse" centred on every page except the homepage. */
+.ts-footer--wide .ts-statement { display: block; width: 100%; max-width: 800px; margin-inline: auto; text-align: center; }
+.ts-footer--wide .ts-statement__img { display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto; }
+@media (max-width: 767px) {
+	.ts-footer--wide .ts-statement { max-width: 351px; }
+}
