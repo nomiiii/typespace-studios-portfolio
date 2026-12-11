@@ -23,6 +23,7 @@ ts_page_heading(
 	)
 );
 ?>
+<p class="ts-backlink"><a class="ts-backlink__btn" href="<?php echo esc_url( home_url( '/#services' ) ); ?>"><span aria-hidden="true">&larr;</span> <?php esc_html_e( 'Back to categories', 'typespace' ); ?></a></p>
 <div class="ts-showcases">
 	<?php if ( $ts_term->description ) : ?>
 		<div class="ts-showcases__intro"><?php echo wp_kses_post( wpautop( $ts_term->description ) ); ?></div>

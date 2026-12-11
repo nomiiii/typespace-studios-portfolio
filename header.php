@@ -33,6 +33,7 @@ if ( ts_mod( 'ts_show_clock' ) ) {
 }
 ts_rail();
 ts_mobile_header();
+ts_site_menu();
 ?>
 
 <div class="ts-layout ts-layout--<?php echo esc_attr( $ts_layout ); ?>">

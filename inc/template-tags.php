@@ -146,18 +146,43 @@ function ts_mobile_header() {
 	?>
 	<header class="ts-mhead">
 		<?php ts_brand_block(); ?>
-		<button class="ts-mhead__toggle" type="button" aria-expanded="false" aria-controls="ts-mmenu" data-ts-menu-toggle>
-			<span class="ts-mhead__bars" aria-hidden="true"><i></i><i></i><i></i></span>
-			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'typespace' ); ?></span>
-		</button>
-		<nav class="ts-mmenu" id="ts-mmenu" aria-label="<?php esc_attr_e( 'Mobile', 'typespace' ); ?>" hidden>
-			<ul role="list">
-				<?php foreach ( ts_rail_items() as $item ) : ?>
-					<li><a href="<?php echo esc_url( $item['url'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>><?php echo ts_get_icon( $item['icon'] ? $item['icon'] : 'sparkle', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $item['title'] ); ?></a></li>
+	</header>
+	<?php
+}
+
+/**
+ * Fixed hamburger button (top right, every page) and the full-screen menu it
+ * opens: the homepage categories, then Home / Work / Contact.
+ */
+function ts_site_menu() {
+	$terms = function_exists( 'ts_get_service_categories' ) ? ts_get_service_categories() : array();
+	$cur   = is_tax( 'project_category' ) ? get_queried_object_id() : 0;
+	?>
+	<button class="ts-burger" type="button" aria-expanded="false" aria-controls="ts-catmenu" data-ts-menu-toggle>
+		<span class="ts-burger__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+		<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'typespace' ); ?></span>
+	</button>
+	<nav class="ts-catmenu" id="ts-catmenu" aria-label="<?php esc_attr_e( 'Categories', 'typespace' ); ?>" hidden>
+		<div class="ts-catmenu__inner">
+			<p class="ts-catmenu__label"><?php esc_html_e( 'Categories', 'typespace' ); ?></p>
+			<ul class="ts-catmenu__list" role="list">
+				<?php foreach ( $terms as $i => $term ) : ?>
+					<li>
+						<a href="<?php echo esc_url( get_term_link( $term ) ); ?>"<?php echo $cur === $term->term_id ? ' aria-current="page"' : ''; ?>>
+							<span class="ts-catmenu__num"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
+							<span class="ts-catmenu__name"><?php echo esc_html( $term->name ); ?></span>
+							<span class="ts-catmenu__arrow" aria-hidden="true">&#8599;</span>
+						</a>
+					</li>
 				<?php endforeach; ?>
 			</ul>
-		</nav>
-	</header>
+			<ul class="ts-catmenu__links" role="list">
+				<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'typespace' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/#services' ) ); ?>"><?php esc_html_e( 'Services', 'typespace' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Contact', 'typespace' ); ?></a></li>
+			</ul>
+		</div>
+	</nav>
 	<?php
 }
 
