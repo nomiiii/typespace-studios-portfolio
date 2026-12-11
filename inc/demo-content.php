@@ -408,7 +408,7 @@ function ts_render_setup_page() {
 			<section class="ts-setup__card">
 				<h2><?php esc_html_e( 'Elementor (free)', 'typespace' ); ?></h2>
 				<?php if ( ts_elementor_active() ) : ?>
-					<p><?php esc_html_e( 'Copy the brand colours, fonts (Inter, Fraunces, Bai Jamjuree, DM Sans) and the 708px content width into Elementor › Site Settings so widgets match the theme.', 'typespace' ); ?></p>
+					<p><?php esc_html_e( 'Copy the brand colours, fonts (Inter, Familjen Grotesk, Arimo, Gelasio, DM Sans) and the 708px content width into Elementor › Site Settings so widgets match the theme.', 'typespace' ); ?></p>
 					<form method="post">
 						<?php wp_nonce_field( 'ts_setup', 'ts_setup_nonce' ); ?>
 						<button class="button button-primary" name="ts_setup_action" value="elementor"><?php esc_html_e( 'Sync design tokens to Elementor', 'typespace' ); ?></button>

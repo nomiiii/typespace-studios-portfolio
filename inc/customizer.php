@@ -32,28 +32,30 @@ function ts_home_section_labels() {
 function ts_mod_defaults() {
 	return array(
 		// Left card.
-		'ts_card_badge'       => __( 'Available For Work', 'typespace' ),
+		'ts_card_badge'       => __( 'Available for Work', 'typespace' ),
+		'ts_card_greeting'    => "Typespace\nStudios",
 		'ts_card_image'       => 0,
 		'ts_card_labels'      => "Strategic Impact\nBuilt With Intent\nIdeas in Form",
 		'ts_card_cta_label'   => __( "Let's talk", 'typespace' ),
 		'ts_card_cta_url'     => '#contact',
-		'ts_show_clock'       => true,
+		'ts_show_clock'       => false,
 		// Intro.
-		'ts_brand_tagline'    => __( 'Creative Agency', 'typespace' ),
-		'ts_hero_heading'     => __( 'We building {websites} & {brands} that people remember', 'typespace' ),
+		'ts_brand_tagline'    => __( 'Integrated Creative Agency', 'typespace' ),
+		'ts_hero_heading'     => "We build {websites}\n& {brands} that people remember",
 		// Artwork.
 		'ts_sticker_image'    => 0,
 		'ts_ribbon_image'     => 0,
 		// Stats.
-		'ts_stats'            => "10+ | Year of Experience\n6x | Industry Award",
+		'ts_stats'            => "5+ | Years of Experience\n50x | Projects Delivered",
 		// Clients.
 		'ts_clients_heading'  => __( 'Our Clients', 'typespace' ),
 		// Services.
 		'ts_services_label'   => __( 'Services', 'typespace' ),
 		'ts_services_first_open' => true,
 		// Contact.
-		'ts_contact_heading'  => __( 'If you have a general or project enquiry, please drop me an email or fill the form available now', 'typespace' ),
-		'ts_contact_email'    => 'hello@typespacestudios.com',
+		'ts_contact_label'    => __( 'Contact', 'typespace' ),
+		'ts_contact_heading'  => __( 'If you have a general or project enquiry, please drop us an email or fill out the form - available now', 'typespace' ),
+		'ts_contact_email'    => 'info@typespacestudios.com',
 		'ts_contact_button'   => __( 'Send Message', 'typespace' ),
 		'ts_contact_success'  => __( 'Thank you — your message has been sent. We will get back to you shortly.', 'typespace' ),
 		'ts_contact_to'       => '',
@@ -61,7 +63,8 @@ function ts_mod_defaults() {
 		'ts_footer_word1'     => __( 'design', 'typespace' ),
 		'ts_footer_word2'     => __( 'with a', 'typespace' ),
 		'ts_footer_word3'     => __( 'pulse', 'typespace' ),
-		'ts_footer_copyright' => __( '© {year} Typespace Studios. All rights reserved.', 'typespace' ),
+		'ts_footer_copyright' => __( '©Typespace Studios, all rights reserved', 'typespace' ),
+		'ts_footer_image'     => 0,
 		// Social.
 		'ts_social_instagram' => '',
 		'ts_social_linkedin'  => '',
@@ -237,15 +240,15 @@ function ts_customize_register( $wp_customize ) {
 
 	// Left card.
 	$add( 'ts_card_badge', 'ts_card', __( 'Badge', 'typespace' ) );
-	$media( 'ts_card_image', 'ts_card', __( 'Card artwork', 'typespace' ), __( 'Shown inside the phone. Defaults to the 3D stars artwork.', 'typespace' ) );
-	$add( 'ts_card_labels', 'ts_card', __( 'Floating labels (one per line, up to 3)', 'typespace' ), 'textarea' );
+	$media( 'ts_card_image', 'ts_card', __( 'Card artwork', 'typespace' ), __( 'Fills the card (468 × 856). Defaults to the phone with stars and floating labels from the Figma file.', 'typespace' ) );
+	$add( 'ts_card_greeting', 'ts_card', __( 'Typed words (one per line)', 'typespace' ), 'textarea', array( 'description' => __( 'Typed one after another above the line, with a blinking cursor.', 'typespace' ) ) );
 	$add( 'ts_card_cta_label', 'ts_card', __( 'Button label', 'typespace' ) );
 	$add( 'ts_card_cta_url', 'ts_card', __( 'Button link (URL, mailto: or #contact)', 'typespace' ), 'link' );
 	$add( 'ts_show_clock', 'ts_card', __( 'Show date and time (top right)', 'typespace' ), 'checkbox', array( 'description' => __( 'Uses Settings › General › Timezone.', 'typespace' ) ) );
 
 	// Hero.
 	$add( 'ts_brand_tagline', 'ts_intro', __( 'Line under the studio name', 'typespace' ), 'text', array( 'description' => __( 'The studio name is the Site Title (Site Identity). The round logo is the Site Icon.', 'typespace' ) ) );
-	$add( 'ts_hero_heading', 'ts_intro', __( 'Heading', 'typespace' ), 'textarea', array( 'description' => __( 'Wrap words in {curly braces} to show them as glass chips with the TS arrow (blue, then pink).', 'typespace' ) ) );
+	$add( 'ts_hero_heading', 'ts_intro', __( 'Heading', 'typespace' ), 'textarea', array( 'description' => __( 'Wrap words in {curly braces} to set them in italic after the TS arrow (blue, then pink). Start a new line to break the heading there.', 'typespace' ) ) );
 
 	// Artwork.
 	$media( 'ts_sticker_image', 'ts_artwork', __( 'Coin', 'typespace' ), __( 'Defaults to the spinning Typespace Studios coin (animated WebP, static for reduced motion). An upload replaces it.', 'typespace' ) );
@@ -260,6 +263,7 @@ function ts_customize_register( $wp_customize ) {
 	$add( 'ts_services_first_open', 'ts_services', __( 'Open the first row', 'typespace' ), 'checkbox' );
 
 	// Contact.
+	$add( 'ts_contact_label', 'ts_contact', __( 'Pill label', 'typespace' ) );
 	$add( 'ts_contact_heading', 'ts_contact', __( 'Heading', 'typespace' ), 'textarea' );
 	$add( 'ts_contact_email', 'ts_contact', __( 'Email shown next to the button', 'typespace' ), 'email' );
 	$add( 'ts_contact_to', 'ts_contact', __( 'Send form messages to (empty = email above)', 'typespace' ), 'email' );
@@ -267,6 +271,7 @@ function ts_customize_register( $wp_customize ) {
 	$add( 'ts_contact_success', 'ts_contact', __( 'Thank-you message', 'typespace' ), 'textarea' );
 
 	// Footer.
+	$media( 'ts_footer_image', 'ts_footer', __( '"design with a pulse" artwork', 'typespace' ), __( 'Defaults to the artwork from the Figma file. The three words below are its alt text.', 'typespace' ) );
 	$add( 'ts_footer_word1', 'ts_footer', __( 'Large word', 'typespace' ) );
 	$add( 'ts_footer_word2', 'ts_footer', __( 'Small words', 'typespace' ) );
 	$add( 'ts_footer_word3', 'ts_footer', __( 'Italic word', 'typespace' ) );

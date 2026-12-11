@@ -1,0 +1,1014 @@
+/**
+ * Typespace Studios — homepage + shell, matched to the Figma file
+ * "TS Portfolio" › page "New TS Portfolio":
+ *   Homepage Desktop (3444:123, 1920 canvas = the 1440 design × 1.333),
+ *   Homepage Tablet — 768 (3502:155), Homepage Mobile — 390 (3502:301).
+ *
+ * Desktop (≥ 1200px) is written in rem where 1rem = 16px at a 1440px
+ * viewport and the root font size follows the viewport width, so the page is
+ * the Figma frame at any desktop width (exactly 1:1 at 1440 and at 1920).
+ * Tablet (768–1199px) and phone (≤ 767px) use the Figma frames' pixels.
+ *
+ * Loaded after main.css; overrides the older homepage rules.
+ */
+
+/* ==========================================================================
+   0. Tokens used here
+   ========================================================================== */
+:root {
+	--fx-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+	--fx-glass-shadow:
+		0 0.75px 0.75px -0.5px rgba(0, 0, 0, 0.12),
+		0 2px 2px -1px rgba(0, 0, 0, 0.12),
+		0 4px 4px -2px rgba(0, 0, 0, 0.12),
+		0 8px 8px -4px rgba(0, 0, 0, 0.12),
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		inset 0 0 12px rgba(255, 255, 255, 0.04);
+	--fx-pink: #ab066f;
+	--fx-pink-bar: #ed2495;
+	--fx-line: rgba(255, 255, 255, 0.06);
+	--fx-font-hero: Arial, 'Arimo', 'Helvetica Neue', Helvetica, sans-serif;
+	--fx-font-italic: Georgia, 'Gelasio', 'Times New Roman', serif;
+	--fx-font-head: 'Apfel Grotezk', 'Familjen Grotesk', 'Inter', sans-serif;
+}
+
+body { background: #0f0f0f; }
+.ts-clock { display: none; }
+
+/* ==========================================================================
+   1. Desktop shell (≥ 1200px)
+   ========================================================================== */
+@media (min-width: 1200px) {
+	html.ts-html-shell { font-size: calc(100vw / 90); }   /* 16px at 1440, 21.33px at 1920 */
+	body { font-size: 1rem; }
+
+	.ts-mhead { display: none; }
+
+	.ts-layout--shell {
+		display: block;
+		padding: 0 0 0 37.125rem;            /* column x594 */
+	}
+	.ts-layout--shell .ts-layout__side {
+		position: fixed;
+		z-index: 5;
+		top: 1.5rem;
+		left: 1rem;
+		margin: 0;
+		width: 30rem;
+		height: calc(100vh - 3rem);
+	}
+	.ts-layout--shell .ts-layout__main {
+		width: 43rem;                        /* 688 */
+		max-width: none;
+		padding: 5.125rem 0 0;              /* brand row at y82 */
+	}
+	.ts-layout--shell .ts-footer { width: 43rem; }
+}
+
+/* ==========================================================================
+   2. Left card
+   ========================================================================== */
+.ts-card {
+	position: relative;
+	height: 100%;
+	padding: 0.375rem;
+	border-radius: 1.5rem;
+	background: var(--fx-glass);
+	box-shadow: var(--fx-glass-shadow);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+}
+
+.ts-card__frame {
+	position: relative;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 1.125rem;
+	background: #0f0f0f;
+}
+
+.ts-card__art {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 40%;
+}
+
+.ts-card__coin {
+	position: absolute;
+	top: 2rem;
+	left: 2rem;
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+/* "Available for Work" tab on the left edge */
+.ts-card__status {
+	position: absolute;
+	left: 0;
+	top: 36%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	width: 2rem;
+	padding: 2.25rem 0;
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: -0.005em;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 227' preserveAspectRatio='none'%3E%3Cpath d='M0 0c0 22 32 18 32 52v123c0 34-32 30-32 52z' fill='%232c2c2c'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.ts-card__status-text {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	white-space: nowrap;
+}
+
+.ts-card__dot {
+	position: relative;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: var(--fx-pink);
+	box-shadow: 0 0 0 0.3125rem rgba(171, 6, 111, 0.08);
+}
+
+.ts-card__bottom {
+	position: absolute;
+	left: 2rem;
+	right: 2rem;
+	bottom: 2rem;
+}
+
+.ts-card__greeting {
+	display: flex;
+	align-items: center;
+	min-height: 2.125rem;
+	font-family: var(--fx-font-head);
+	font-size: 1.625rem;               /* 26 */
+	font-weight: 500;
+	line-height: 2.125rem;             /* 34 */
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.ts-card__caret {
+	width: 2px;
+	height: 2.125rem;
+	margin-left: 0.25rem;
+	background: #fff;
+	animation: fx-caret 1s steps(1) infinite;
+}
+
+@keyframes fx-caret { 50% { opacity: 0; } }
+
+.ts-card__line {
+	display: block;
+	height: 1px;
+	margin: 3.25rem 0 2.0625rem;       /* 52 above, 33 below */
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.ts-card__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: #fff;
+}
+.ts-card__cta:hover { color: #fff; }
+
+.ts-card__cta-icon,
+.ts-card__cta-label {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 2.5rem;
+	border-radius: 1.25rem;
+	background: var(--fx-pink);
+	transition: background-color 0.3s ease;
+}
+.ts-card__cta-icon { width: 2.5rem; }
+.ts-card__cta-icon .ts-icon { width: 1rem; height: 1rem; }
+.ts-card__cta-label {
+	padding: 0 1.25rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.25rem;
+	letter-spacing: -0.00625rem;
+}
+.ts-card__cta:hover .ts-card__cta-icon,
+.ts-card__cta:hover .ts-card__cta-label { background: #c8077f; }
+
+/* ==========================================================================
+   3. Icon rail (right) + back to top
+   ========================================================================== */
+.ts-rail {
+	position: fixed;
+	z-index: 6;
+	top: 50%;
+	right: 1rem;
+	transform: translateY(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.ts-rail__list,
+.ts-rail__top {
+	border-radius: 1.25rem;
+	background: var(--fx-glass);
+	box-shadow: var(--fx-glass-shadow);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 0;
+}
+
+.ts-rail__list {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0;
+	width: 2.5rem;
+	height: auto;
+	padding: 0.25rem 0;
+}
+
+.ts-rail__link {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2rem;
+	color: rgba(255, 255, 255, 0.56);
+	background: none;
+	border-radius: 0;
+}
+.ts-rail__link .ts-icon { width: 1rem; height: 1rem; }
+.ts-rail__link:hover,
+.ts-rail__link.is-current { color: var(--fx-pink-bar); background: none; }
+.ts-rail__link.is-current::after { display: none; }
+
+.ts-rail__top {
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	color: #fff;
+}
+.ts-rail__top .ts-icon { width: 1rem; height: 1rem; }
+
+/* ==========================================================================
+   4. Studio name + hero
+   ========================================================================== */
+.ts-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 1.25rem;
+	color: #fff;
+}
+.ts-brand:hover { color: #fff; }
+
+.ts-brand__logo {
+	display: block;
+	flex: none;
+	width: 3rem;
+	height: 3rem;
+	overflow: hidden;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.ts-brand__logo img { width: 100%; height: 100%; object-fit: cover; }
+
+.ts-brand__text { display: flex; flex-direction: column; gap: 0; }
+.ts-brand__name { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+.ts-brand__tagline { font-size: 0.875rem; line-height: 1.25rem; color: rgba(255, 255, 255, 0.5); }
+
+.ts-intro { position: relative; z-index: 2; }
+
+.ts-hero {
+	max-width: 43rem;
+	margin-top: 1.875rem;
+	font-family: var(--fx-font-hero);
+	font-size: 3.75rem;                /* 60 */
+	font-weight: 400;
+	line-height: 4.0625rem;            /* 65 row pitch */
+	letter-spacing: -0.075rem;
+	color: #fff;
+}
+
+.ts-hw { white-space: nowrap; }
+
+.ts-hw__arrow {
+	display: inline-block;
+	width: 0.8em;
+	height: 0.8em;
+	margin: 0 0.25em 0 0.2em;
+	vertical-align: -0.06em;
+}
+
+.ts-hw em {
+	font-family: var(--fx-font-italic);
+	font-style: italic;
+	letter-spacing: -0.125rem;
+}
+
+/* Ribbon + coin */
+.ts-artwork {
+	position: relative;
+	z-index: 1;
+	height: 20.125rem;                 /* hero bottom → stats (y689) */
+	margin: 0;
+	pointer-events: none;
+}
+
+.ts-artwork__ribbon {
+	position: absolute;
+	top: -5.125rem;
+	left: -5.8125rem;
+	width: 57.5rem;                    /* 920 × 460 */
+	max-width: none;
+	height: auto;
+}
+
+.ts-artwork__sticker {
+	position: absolute;
+	z-index: 2;
+	top: -0.1875rem;
+	left: 18.5rem;
+	width: 9.6875rem;                  /* 155 */
+	margin: 0;
+}
+
+/* ==========================================================================
+   5. Stats
+   ========================================================================== */
+.ts-home-stats { position: relative; z-index: 2; }
+
+.ts-stats { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+
+.ts-stat {
+	position: relative;
+	display: flex;
+	flex-direction: column-reverse;
+	justify-content: flex-end;
+	width: 8.25rem;                    /* 132 */
+	min-height: 0;
+	height: 4.625rem;                  /* 74 */
+	padding: 0.75rem 0.75rem 0 1.75rem;
+	border: 1px solid rgba(255, 255, 255, 0.32);
+	border-radius: 0.5625rem;
+	background: rgba(255, 255, 255, 0.05);
+	box-shadow: none;
+	overflow: hidden;
+}
+
+.ts-stat::before {
+	content: "";
+	position: absolute;
+	left: 0.75rem;
+	top: 0.75rem;
+	width: 3px;
+	height: 3.125rem;
+	border-radius: 2px;
+	background: var(--fx-pink-bar);
+}
+.ts-stat::after { display: none; }
+
+.ts-stat__value {
+	font-family: var(--fx-font-head);
+	font-size: 1.9375rem;              /* 31 */
+	font-weight: 500;
+	line-height: 1.9375rem;
+	letter-spacing: -0.0625rem;
+	color: #fff;
+}
+
+.ts-stat__label {
+	margin-top: 0.25rem;
+	font-size: 0.625rem;               /* 10 */
+	line-height: 0.8125rem;
+	color: rgba(255, 255, 255, 0.75);
+	white-space: nowrap;
+}
+
+/* ==========================================================================
+   6. Our Clients (marquee)
+   ========================================================================== */
+.ts-home-clients { margin-top: 6.625rem; }
+
+.ts-clients__title {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	margin: 0 0 1.875rem;
+	font-family: var(--ts-font-sans);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.25rem;
+	letter-spacing: -0.00625rem;
+	color: #fff;
+}
+.ts-clients__title .ts-icon { width: 1.25rem; height: 1rem; }
+
+.ts-clients__viewport {
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+	mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+
+.ts-clients__track {
+	display: flex;
+	width: max-content;
+	animation: fx-marquee 40s linear infinite;
+}
+.ts-clients__viewport:hover .ts-clients__track { animation-play-state: paused; }
+
+.ts-clients__list {
+	display: flex;
+	flex: none;
+	gap: 3.5rem;
+	padding-right: 3.5rem;
+	margin: 0;
+	list-style: none;
+}
+
+.ts-clients__list li { flex: none; }
+
+.ts-clients__logo,
+.ts-clients__list img {
+	display: block;
+	width: 13.8125rem;                 /* 221 */
+	height: 4.5625rem;                 /* 73 */
+	max-width: none;
+	max-height: none;
+	object-fit: contain;
+	opacity: 0.72;
+	filter: none;
+}
+
+@keyframes fx-marquee { to { transform: translateX(-50%); } }
+
+/* ==========================================================================
+   7. Pill labels (Services / Contact)
+   ========================================================================== */
+.ts-pill-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	height: 1.9375rem;                 /* 31 */
+	margin: 0;
+	padding: 0 0.625rem 0 0.5rem;
+	border: 0;
+	border-radius: 1rem;
+	background: var(--fx-glass);
+	box-shadow: var(--fx-glass-shadow);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1rem;
+	letter-spacing: -0.00625rem;
+	text-transform: uppercase;
+	color: #fff;
+}
+.ts-pill-label .ts-icon { width: 1rem; height: 1rem; color: var(--fx-pink-bar); }
+
+/* ==========================================================================
+   8. Services accordion
+   ========================================================================== */
+.ts-home-services { margin-top: 5.75rem; }
+.ts-home-clients + .ts-home-services { margin-top: 5.75rem; }
+
+.ts-services .ts-pill-label { margin-bottom: 0; }
+
+.ts-acc { margin: 0; padding: 0; list-style: none; }
+
+.ts-acc__item { border-bottom: 1px solid var(--fx-line); }
+
+.ts-acc__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	min-height: 0;
+	padding: 2rem 0;
+}
+
+.ts-acc__title {
+	margin: 0;
+	font-family: var(--fx-font-head);
+	font-size: 2.5rem;                 /* 40 */
+	font-weight: 500;
+	line-height: 2.75rem;              /* 44 */
+	letter-spacing: -0.05rem;
+	text-transform: uppercase;
+}
+
+.ts-acc__title a {
+	display: inline;
+	gap: 0;
+	color: rgba(255, 255, 255, 0.72);
+	transition: color 0.3s ease;
+}
+.ts-acc__title a:hover { color: #fff; }
+
+.ts-acc__arrow {
+	display: inline-block;
+	margin-left: 0;
+	width: auto;
+	height: auto;
+	font-family: var(--fx-font-head);
+}
+
+.ts-acc__toggle {
+	position: relative;
+	flex: none;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 1px solid var(--fx-pink);
+	border-radius: 50%;
+	background: transparent;
+	color: #fff;
+}
+
+.ts-acc__icon,
+.ts-acc__icon::before,
+.ts-acc__icon::after { display: none; }
+
+.ts-acc__toggle::before,
+.ts-acc__toggle::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 0.75rem;
+	height: 2px;
+	margin: -1px 0 0 -0.375rem;
+	border-radius: 1px;
+	background: #fff;
+	transition: transform 0.3s ease;
+}
+.ts-acc__toggle::after { transform: rotate(90deg); }
+.ts-acc__item.is-open .ts-acc__toggle::after { transform: rotate(0deg); }
+
+.ts-acc__panel { overflow: hidden; }
+.ts-acc__inner { padding: 0; }
+.ts-acc__item.is-open .ts-acc__inner > :last-child,
+.no-js .ts-acc__inner > :last-child { margin-bottom: 2rem; }
+
+.ts-acc__media,
+.ts-acc__media--pair {
+	position: relative;
+	display: block;
+	height: 13.125rem;                 /* 210 */
+	margin: 0 0 2rem;
+	aspect-ratio: auto;
+}
+
+.ts-acc__frame {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: block;
+	width: 21.125rem;                  /* 338 */
+	height: 13.125rem;
+	padding: 0.25rem;
+	border: 0;
+	border-radius: 1.5rem;
+	background: var(--fx-glass);
+	box-shadow: var(--fx-glass-shadow);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	transform: none;
+}
+.ts-acc__frame + .ts-acc__frame { left: 5.5rem; z-index: 1; }   /* second image overlaps, x+88 */
+.ts-acc__media:hover .ts-acc__frame { transform: none; }
+.ts-acc__media:hover .ts-acc__frame + .ts-acc__frame { transform: translateX(1rem); transition: transform 0.4s ease; }
+
+.ts-acc__frame img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border: 1px solid var(--fx-line);
+	border-radius: 1.25rem;
+	box-shadow: none;
+}
+
+.ts-dots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 1rem;
+	line-height: 1.5rem;
+	color: rgba(255, 255, 255, 0.56);
+}
+
+.ts-dots li { display: inline; padding: 0; }
+.ts-dots li::before { display: none; }
+.ts-dots li + li::before {
+	content: "\00B7";
+	display: inline;
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0 0.375rem;
+	background: none;
+	color: var(--fx-pink);
+}
+
+/* ==========================================================================
+   9. Contact
+   ========================================================================== */
+.ts-home-contact { margin-top: 8.625rem; }
+
+.ts-contact .ts-pill-label { height: 1.75rem; border-radius: 0.875rem; }
+
+.ts-contact__title {
+	max-width: 40.5rem;                /* Figma lines break at 646px */
+	margin: 1.625rem 0 4.4375rem;
+	font-family: var(--fx-font-head);
+	font-size: 2.5rem;
+	font-weight: 500;
+	line-height: 2.75rem;
+	letter-spacing: -0.05rem;
+	color: #fff;
+}
+
+.ts-form { display: block; }
+
+.ts-field {
+	position: relative;
+	display: block;
+	height: 2.375rem;                  /* 38 */
+	margin: 0 0 2rem;
+	padding: 0;
+	border-bottom: 1px solid var(--fx-line);
+}
+
+.ts-field label {
+	position: absolute;
+	top: 0;
+	left: 0;
+	margin: 0;
+	font-family: var(--fx-font-head);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.375rem;             /* 22 */
+	color: rgba(255, 255, 255, 0.56);
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+.ts-field input,
+.ts-field textarea {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #fff;
+	font-family: var(--fx-font-head);
+	font-size: 0.875rem;
+	line-height: 1.375rem;
+	resize: none;
+	outline: none;
+}
+.ts-field textarea { padding-top: 0; }
+.ts-field:focus-within { border-bottom-color: rgba(255, 255, 255, 0.32); }
+.ts-field:focus-within label,
+.ts-field.is-filled label { opacity: 0; }
+
+.ts-form__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 4.5rem;
+}
+
+.ts-form__submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 9.0625rem;              /* 145 */
+	height: 2.75rem;                   /* 44 */
+	padding: 0 1.3125rem;
+	border: 1px solid rgba(0, 0, 0, 0.06);
+	border-radius: 1.375rem;
+	background: var(--fx-glass);
+	box-shadow: var(--fx-glass-shadow);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	font-family: var(--fx-font-head);
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.625rem;
+	color: #fff;
+	transition: background-color 0.3s ease;
+}
+.ts-form__submit:hover { background: var(--fx-pink); color: #fff; }
+
+.ts-form__email {
+	font-size: 1.25rem;                /* 20 */
+	line-height: 1.75rem;
+	letter-spacing: -0.025rem;
+	color: rgba(255, 255, 255, 0.72);
+}
+
+/* ==========================================================================
+   10. Footer
+   ========================================================================== */
+.ts-footer--shell {
+	margin-top: 8.0625rem;
+	padding: 0;
+	border: 0;
+}
+
+.ts-footer--shell::before {
+	content: "";
+	display: block;
+	height: 1px;
+	margin: 0 0.375rem;
+	background: var(--fx-line);
+}
+
+.ts-statement {
+	position: relative;
+	display: block;
+	margin: 5.25rem 0 0;
+	padding: 0;
+	text-align: center;
+}
+
+.ts-statement__img {
+	display: block;
+	width: 50rem;                      /* 800 */
+	max-width: none;
+	height: auto;
+	margin: 0 auto;
+	transform: translateX(0);
+}
+
+.ts-footer--shell .ts-statement__img { margin-left: -3.5rem; }
+
+.ts-footer__bottom {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 1.8125rem 0 0;
+	padding: 0 0 3.625rem;
+	border: 0;
+}
+
+.ts-footer__copy {
+	font-size: 1rem;
+	line-height: 1.5rem;
+	color: rgba(255, 255, 255, 0.56);
+	text-align: center;
+}
+
+/* ==========================================================================
+   11. Tablet / phone header + menu
+   ========================================================================== */
+.ts-mhead { display: none; }
+
+@media (max-width: 1199px) {
+	html { font-size: 16px; }
+
+	.ts-layout--shell .ts-layout__side,
+	.ts-rail { display: none !important; }
+
+	body { padding-bottom: 0; }
+
+	.ts-mhead {
+		position: relative;
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 13px 16px 0 42px;
+	}
+
+	.ts-mhead .ts-brand__logo { width: 48px; height: 48px; }
+	.ts-mhead .ts-brand { gap: 20px; }
+
+	.ts-mhead__toggle {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: var(--fx-glass);
+		box-shadow: var(--fx-glass-shadow);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+	}
+
+	.ts-mhead__bars { display: grid; gap: 2px; width: 16px; }
+	.ts-mhead__bars i { display: block; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.4); transition: transform 0.3s ease, opacity 0.3s ease; }
+	.ts-mhead__toggle[aria-expanded="true"] .ts-mhead__bars i:nth-child(1) { transform: translateY(4px) rotate(45deg); background: #fff; }
+	.ts-mhead__toggle[aria-expanded="true"] .ts-mhead__bars i:nth-child(2) { opacity: 0; }
+	.ts-mhead__toggle[aria-expanded="true"] .ts-mhead__bars i:nth-child(3) { transform: translateY(-4px) rotate(-45deg); background: #fff; }
+
+	.ts-mmenu {
+		position: fixed;
+		inset: 0;
+		z-index: 1;
+		padding: 96px 16px 32px;
+		background: rgba(15, 15, 15, 0.92);
+		-webkit-backdrop-filter: blur(16px);
+		backdrop-filter: blur(16px);
+	}
+	.ts-mmenu[hidden] { display: none; }
+	.ts-mmenu ul { margin: 0; padding: 0; list-style: none; }
+	.ts-mmenu li { border-bottom: 1px solid var(--fx-line); }
+	.ts-mmenu a {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding: 20px 0;
+		font-family: var(--fx-font-head);
+		font-size: 27px;
+		font-weight: 500;
+		line-height: 32px;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.72);
+	}
+	.ts-mmenu a[aria-current],
+	.ts-mmenu a:hover { color: #fff; }
+	.ts-mmenu .ts-icon { color: var(--fx-pink-bar); }
+	.ts-menu-open body { overflow: hidden; }
+
+	.ts-layout--shell { display: block; padding: 0 16px; }
+	.ts-layout--shell .ts-layout__main { max-width: none; margin: 0; padding: 0; }
+
+	/* The studio name moves into the header. */
+	.ts-intro > .ts-brand { display: none; }
+
+	/* ---------- Tablet (Figma 768 frame) ---------- */
+	.ts-hero {
+		max-width: 520px;
+		margin: 61px 0 0 26px;             /* rows at y128 / 187 / 246, x42 */
+		font-size: 46.4px;
+		line-height: 59px;
+		letter-spacing: -0.93px;
+	}
+	.ts-hw em { letter-spacing: -1.55px; }
+
+	.ts-artwork { height: 207px; }
+	.ts-artwork__ribbon { top: -67px; left: -90px; width: 650px; }
+	.ts-artwork__sticker { top: -40px; left: 317px; width: 155px; }
+
+	.ts-stats { gap: 8px; }
+	.ts-stat { width: 120px; height: 68px; padding: 12px 10px 0 18px; border-radius: 9px; }
+	.ts-stat::before { left: 9px; top: 11px; height: 46px; }
+	.ts-stat__value { font-size: 28px; line-height: 28px; letter-spacing: -0.9px; }
+	.ts-stat__label { margin-top: 4px; font-size: 9px; line-height: 12px; }
+
+	.ts-home-clients { margin-top: 104px; }
+	.ts-clients__title { margin-bottom: 32px; gap: 10px; font-size: 14px; line-height: 20px; }
+	.ts-clients__title .ts-icon { width: 21px; height: 14px; }
+	.ts-clients__list { gap: 56px; padding-right: 56px; }
+	.ts-clients__logo,
+	.ts-clients__list img { width: 221px; height: 73px; }
+
+	.ts-pill-label { height: 31px; padding: 0 10px 0 8px; gap: 4px; border-radius: 16px; font-size: 12px; line-height: 16px; }
+	.ts-pill-label .ts-icon { width: 16px; height: 16px; }
+
+	.ts-home-services,
+	.ts-home-clients + .ts-home-services { margin-top: 80px; }
+	.ts-acc__head { padding: 25px 0 23px; gap: 16px; }
+	.ts-acc__item:first-child .ts-acc__head { padding-top: 23px; }
+	.ts-acc__title { font-size: 27px; line-height: 32px; letter-spacing: -0.54px; }
+	.ts-acc__toggle { width: 40px; height: 40px; margin: -4px 0; }
+	.ts-acc__toggle::before,
+	.ts-acc__toggle::after { width: 12px; margin-left: -6px; }
+
+	.ts-acc__inner { padding: 12px 0 0; }
+	.ts-acc__item.is-open .ts-acc__inner > :last-child { margin-bottom: 32px; }
+	.ts-acc__media,
+	.ts-acc__media--pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+		height: auto;
+		margin: 0 0 32px;
+	}
+	.ts-acc__frame,
+	.ts-acc__frame + .ts-acc__frame {
+		position: relative;
+		left: auto;
+		width: auto;
+		height: auto;
+		aspect-ratio: 362 / 223;
+		padding: 4px;
+		border-radius: 24px;
+	}
+	.ts-acc__media:hover .ts-acc__frame + .ts-acc__frame { transform: none; }
+	.ts-acc__frame img { border-radius: 20px; }
+	.ts-dots { font-size: 16px; line-height: 24px; }
+	.ts-dots li + li::before { margin: 0 5px; }
+
+	.ts-home-contact { margin-top: 141px; }
+	.ts-contact .ts-pill-label { height: 28px; border-radius: 14px; }
+	.ts-contact__title { max-width: none; margin: 31px 0 65px; font-size: 27px; line-height: 32px; letter-spacing: -0.54px; }
+	.ts-field { height: 38px; margin-bottom: 32px; }
+	.ts-field label,
+	.ts-field input,
+	.ts-field textarea { font-size: 14px; line-height: 22px; }
+	.ts-form__footer { margin-top: 64px; flex-wrap: wrap; }
+	.ts-form__submit { min-width: 145px; height: 44px; padding: 0 21px; border-radius: 22px; font-size: 16px; line-height: 26px; }
+	.ts-form__email { font-size: 20px; line-height: 28px; letter-spacing: -0.4px; }
+
+	.ts-footer--shell { margin-top: 140px; }
+	.ts-footer--shell::before { margin: 0 30px; }
+	.ts-statement { margin-top: 78px; }
+	.ts-statement__img,
+	.ts-footer--shell .ts-statement__img { width: calc(100% + 4px); max-width: 732px; margin: 0 auto; }
+	.ts-footer__bottom { margin-top: 26px; padding-bottom: 55px; }
+	.ts-footer__copy { font-size: 14.6px; line-height: 22px; }
+}
+
+/* ---------- Phone (Figma 390 frame) ---------- */
+@media (max-width: 767px) {
+	.ts-mhead { padding: 16px 16px 0; align-items: flex-start; }
+	.ts-mhead__toggle { margin-top: 8px; }
+
+	.ts-hero {
+		max-width: 358px;
+		margin: 101px 0 0;                  /* rows at y172 / 227 / 282 */
+		font-size: 40px;
+		line-height: 55px;
+		letter-spacing: -0.8px;
+	}
+	.ts-hw em { letter-spacing: -1.33px; }
+
+	.ts-artwork { height: 250px; }
+	.ts-artwork__ribbon { top: 10px; left: -45px; width: 410px; }
+	.ts-artwork__sticker { top: 21px; left: 115px; width: 75px; margin: 0; }
+
+	.ts-stats { gap: 7px; }
+	.ts-stat { width: 108px; height: 63px; padding: 11px 8px 0 17px; border-radius: 8px; }
+	.ts-stat::before { left: 8px; top: 10px; height: 43px; }
+	.ts-stat__value { font-size: 26px; line-height: 26px; letter-spacing: -0.84px; }
+	.ts-stat__label { margin-top: 4px; font-size: 8.5px; line-height: 11px; }
+
+	.ts-home-services,
+	.ts-home-clients + .ts-home-services { margin-top: 60px; }
+	.ts-acc__head { padding: 27px 0 26px; }
+	.ts-acc__item:first-child .ts-acc__head { padding-top: 26px; }
+	.ts-acc__title { font-size: 24px; line-height: 28px; letter-spacing: -0.48px; }
+	.ts-acc__toggle { margin: -6px 0; }
+	.ts-acc__inner { padding-top: 10px; }
+	.ts-acc__media,
+	.ts-acc__media--pair { grid-template-columns: 1fr; }
+	.ts-acc__frame,
+	.ts-acc__frame + .ts-acc__frame { aspect-ratio: 358 / 221; }
+
+	.ts-home-contact { margin-top: 101px; }
+	.ts-contact__title { margin: 32px 0 32px; font-size: 24px; line-height: 28px; letter-spacing: -0.48px; }
+	.ts-form__footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+	.ts-footer--shell::before { margin: 0 16px; }
+	.ts-statement { margin-top: 50px; }
+	.ts-statement__img,
+	.ts-footer--shell .ts-statement__img { width: 351px; max-width: 100%; }
+	.ts-footer__bottom { margin-top: 17px; padding-bottom: 40px; }
+	.ts-footer__copy { font-size: 16px; line-height: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts-clients__track { animation: none; }
+	.ts-card__caret { animation: none; }
+}
+
+/* ==========================================================================
+   12. Category pages (Figma "Campaigns" 2892:732 and siblings, 1920 canvas)
+   ========================================================================== */
+.tax-project_category .ts-showcase__title {
+	font-size: 2rem;                    /* 32 / 57 */
+	line-height: 1.78;
+	font-weight: 400;
+	text-transform: lowercase;
+}
+.tax-project_category .ts-showcase__desc { margin-top: 24px; font-size: 17px; line-height: 28.6px; }
+.tax-project_category .ts-showcase__meta,
+.tax-project_category .ts-showcase .ts-share,
+.tax-project_category .ts-showcase__story { display: none; }
+.tax-project_category .ts-showcase + .ts-showcase { margin-top: 80px; padding-top: 0; border-top: 0; }
+.tax-project_category .ts-showcase__media { gap: 9px; }

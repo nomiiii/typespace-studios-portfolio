@@ -108,45 +108,56 @@ function ts_logo_mark( $color ) {
  */
 function ts_side_card() {
 	$badge  = (string) ts_mod( 'ts_card_badge' );
-	$labels = array_slice( ts_lines( ts_mod( 'ts_card_labels' ) ), 0, 3 );
+	$words  = ts_lines( ts_mod( 'ts_card_greeting' ) );
 	$label  = (string) ts_mod( 'ts_card_cta_label' );
 	$url    = ts_resolve_link( (string) ts_mod( 'ts_card_cta_url' ) );
+	$art    = ts_theme_image_url( 'ts_card_image', 'card-art.webp' );
+	$img    = TS_THEME_URI . '/assets/images/';
 	?>
-	<aside class="ts-card-panel" aria-label="<?php esc_attr_e( 'Studio card', 'typespace' ); ?>">
-		<div class="ts-card-panel__inner">
+	<aside class="ts-card" aria-label="<?php esc_attr_e( 'Studio card', 'typespace' ); ?>">
+		<div class="ts-card__frame">
+			<img class="ts-card__art" src="<?php echo esc_url( $art ); ?>" alt="" width="468" height="856" decoding="async" fetchpriority="high">
+			<img class="ts-card__coin" src="<?php echo esc_url( $img . 'coin-small.png' ); ?>" alt="" width="40" height="40" decoding="async">
 			<?php if ( $badge ) : ?>
-				<p class="ts-card-panel__badge"><span class="ts-dot" aria-hidden="true"></span><?php echo esc_html( $badge ); ?></p>
+				<p class="ts-card__status"><span class="ts-card__status-text"><?php echo esc_html( $badge ); ?></span><span class="ts-card__dot" aria-hidden="true"></span></p>
 			<?php endif; ?>
-			<div class="ts-phone" aria-hidden="true">
-				<div class="ts-phone__screen">
-					<div class="ts-phone__status">
-						<span>9:41</span>
-						<span class="ts-phone__island"><span></span></span>
-						<span class="ts-phone__signal"><i></i><i></i><i></i><i></i></span>
-					</div>
-					<img class="ts-phone__art" src="<?php echo esc_url( ts_theme_image_url( 'ts_card_image', 'phone-art.png' ) ); ?>" alt="" width="184" height="184" decoding="async">
-					<div class="ts-phone__actions">
-						<?php echo ts_get_icon( 'star', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<?php echo ts_get_icon( 'quote', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<?php echo ts_get_icon( 'send', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<span class="ts-phone__spacer"></span>
-						<?php echo ts_get_icon( 'layers', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					</div>
-				</div>
-				<?php foreach ( $labels as $i => $text ) : ?>
-					<span class="ts-float-label ts-float-label--<?php echo (int) $i + 1; ?>"><?php echo esc_html( $text ); ?></span>
-				<?php endforeach; ?>
-			</div>
-			<?php if ( $label && $url ) : ?>
-				<div class="ts-card-panel__footer">
-					<a class="ts-card-panel__cta" href="<?php echo esc_url( $url ); ?>">
-						<span class="ts-card-panel__arrow" aria-hidden="true"><?php echo ts_get_icon( 'arrow-up-right', array( 'size' => 14 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-						<span class="ts-card-panel__label"><?php echo esc_html( $label ); ?></span>
+			<div class="ts-card__bottom">
+				<?php if ( $words ) : ?>
+					<p class="ts-card__greeting" data-ts-words="<?php echo esc_attr( wp_json_encode( array_values( $words ) ) ); ?>"><span class="ts-card__word"><?php echo esc_html( $words[0] ); ?></span><span class="ts-card__caret" aria-hidden="true"></span></p>
+				<?php endif; ?>
+				<span class="ts-card__line" aria-hidden="true"></span>
+				<?php if ( $label && $url ) : ?>
+					<a class="ts-card__cta" href="<?php echo esc_url( $url ); ?>">
+						<span class="ts-card__cta-icon" aria-hidden="true"><?php echo ts_get_icon( 'arrow-up-right', array( 'size' => 16 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<span class="ts-card__cta-label"><?php echo esc_html( $label ); ?></span>
 					</a>
-				</div>
-			<?php endif; ?>
+				<?php endif; ?>
+			</div>
 		</div>
 	</aside>
+	<?php
+}
+
+/**
+ * Tablet / phone header (Figma "Homepage Tablet — 768" / "Mobile — 390"):
+ * studio avatar + name on the left, glass menu button on the right.
+ */
+function ts_mobile_header() {
+	?>
+	<header class="ts-mhead">
+		<?php ts_brand_block(); ?>
+		<button class="ts-mhead__toggle" type="button" aria-expanded="false" aria-controls="ts-mmenu" data-ts-menu-toggle>
+			<span class="ts-mhead__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'typespace' ); ?></span>
+		</button>
+		<nav class="ts-mmenu" id="ts-mmenu" aria-label="<?php esc_attr_e( 'Mobile', 'typespace' ); ?>" hidden>
+			<ul role="list">
+				<?php foreach ( ts_rail_items() as $item ) : ?>
+					<li><a href="<?php echo esc_url( $item['url'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>><?php echo ts_get_icon( $item['icon'] ? $item['icon'] : 'sparkle', array( 'size' => 18 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $item['title'] ); ?></a></li>
+				<?php endforeach; ?>
+			</ul>
+		</nav>
+	</header>
 	<?php
 }
 
@@ -283,7 +294,7 @@ function ts_brand_block() {
 			<?php elseif ( $icon ) : ?>
 				<img src="<?php echo esc_url( $icon ); ?>" alt="" width="48" height="48">
 			<?php else : ?>
-				<?php echo ts_logo_mark( '#0F0F0F' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+				<img src="<?php echo esc_url( TS_THEME_URI . '/assets/images/studio-avatar.jpg' ); ?>" alt="" width="48" height="48">
 			<?php endif; ?>
 		</span>
 		<span class="ts-brand__text">
@@ -303,14 +314,16 @@ function ts_brand_block() {
  * @return string HTML.
  */
 function ts_hero_heading_html( $text ) {
-	$text  = esc_html( (string) $text );
+	$text  = esc_html( trim( (string) $text ) );
 	$index = 0;
+	$base  = TS_THEME_URI . '/assets/images/';
+	$text  = preg_replace( '/\s*\R\s*/', '<br>', $text ); // A new line in the Customizer = a line break (Figma breaks after "websites").
 	return preg_replace_callback(
 		'/\{([^{}]+)\}/',
-		static function ( $m ) use ( &$index ) {
+		static function ( $m ) use ( &$index, $base ) {
 			++$index;
-			$color = 0 === $index % 2 ? '#DF068A' : '#1B98D5';
-			return '<span class="ts-chip-word ts-chip-word--' . ( 0 === $index % 2 ? 'pink' : 'blue' ) . '">' . ts_logo_mark( $color ) . '<em>' . $m[1] . '</em></span>';
+			$arrow = 0 === $index % 2 ? 'arrow-pink.png' : 'arrow-blue.png';
+			return '<span class="ts-hw"><img class="ts-hw__arrow" src="' . esc_url( $base . $arrow ) . '" alt="" width="48" height="48"><em>' . $m[1] . '</em></span>';
 		},
 		$text
 	);
@@ -323,10 +336,7 @@ function ts_hero_heading_html( $text ) {
  * @return string HTML.
  */
 function ts_stat_value_html( $value ) {
-	if ( preg_match( '/^([\d.,]+)(\D*)$/u', trim( $value ), $m ) ) {
-		return esc_html( $m[1] ) . ( '' !== $m[2] ? '<sup>' . esc_html( $m[2] ) . '</sup>' : '' );
-	}
-	return esc_html( $value );
+	return esc_html( trim( (string) $value ) );
 }
 
 /**
@@ -362,15 +372,28 @@ function ts_client_logo_ids() {
  * @return string
  */
 function ts_clients_html() {
-	$ids = ts_client_logo_ids();
-	if ( ! $ids ) {
+	$ids  = ts_client_logo_ids();
+	$imgs = array();
+	foreach ( $ids as $id ) {
+		$imgs[] = wp_get_attachment_image( $id, 'medium', false, array( 'loading' => 'lazy', 'class' => 'ts-clients__logo', 'alt' => '' ) );
+	}
+	if ( ! $imgs ) {
+		// Bundled logos from the Figma file until your own are added in Appearance › Typespace Setup.
+		for ( $i = 1; $i <= 7; $i++ ) {
+			$imgs[] = '<img class="ts-clients__logo" src="' . esc_url( TS_THEME_URI . '/assets/images/clients/client-' . $i . '.png' ) . '" alt="" width="221" height="73" loading="lazy" decoding="async">';
+		}
+	}
+	$imgs = array_filter( $imgs );
+	if ( ! $imgs ) {
 		return '';
 	}
-	$html = '<div class="ts-clients"><h2 class="ts-clients__title">' . ts_get_icon( 'eye', array( 'size' => 18 ) ) . esc_html( ts_mod( 'ts_clients_heading' ) ) . '</h2><ul class="ts-clients__list" role="list">';
-	foreach ( $ids as $id ) {
-		$html .= '<li>' . wp_get_attachment_image( $id, 'medium', false, array( 'loading' => 'lazy', 'class' => 'ts-clients__logo' ) ) . '</li>';
+	$row = '';
+	foreach ( $imgs as $img ) {
+		$row .= '<li>' . $img . '</li>';
 	}
-	return $html . '</ul></div>';
+	$html  = '<div class="ts-clients"><h2 class="ts-clients__title">' . ts_get_icon( 'eye', array( 'size' => 16 ) ) . esc_html( ts_mod( 'ts_clients_heading' ) ) . '</h2>';
+	$html .= '<div class="ts-clients__viewport"><div class="ts-clients__track"><ul class="ts-clients__list" role="list">' . $row . '</ul><ul class="ts-clients__list" role="list" aria-hidden="true">' . $row . '</ul></div></div></div>';
+	return $html;
 }
 
 /**
@@ -401,7 +424,7 @@ function ts_services_accordion( $args = array() ) {
 	?>
 	<div class="ts-services" data-ts-accordion>
 		<?php if ( $args['label'] ) : ?>
-			<p class="ts-pill-label"><?php echo ts_get_icon( 'sparkle', array( 'size' => 14 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $args['label'] ); ?></p>
+			<p class="ts-pill-label"><?php echo ts_get_icon( 'layers', array( 'size' => 16 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $args['label'] ); ?></p>
 		<?php endif; ?>
 		<ul class="ts-acc" role="list">
 			<?php
@@ -416,7 +439,7 @@ function ts_services_accordion( $args = array() ) {
 				<li class="ts-acc__item<?php echo $open ? ' is-open' : ''; ?>">
 					<div class="ts-acc__head">
 						<<?php echo esc_html( $level ); ?> class="ts-acc__title">
-							<a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $term->name ); ?><?php echo ts_get_icon( 'arrow-up-right', array( 'size' => 20, 'class' => 'ts-acc__arrow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+							<a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $term->name ); ?> <span class="ts-acc__arrow" aria-hidden="true">&#8599;</span></a>
 						</<?php echo esc_html( $level ); ?>>
 						<button class="ts-acc__toggle" type="button" aria-expanded="<?php echo $open ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $uid ); ?>">
 							<span class="screen-reader-text">
@@ -437,7 +460,7 @@ function ts_services_accordion( $args = array() ) {
 									<?php endforeach; ?>
 								</a>
 							<?php endif; ?>
-							<?php if ( $tags ) : ?>
+							<?php if ( $tags && ! $services ) : ?>
 								<ul class="ts-tags" role="list">
 									<?php foreach ( $tags as $tag ) : ?>
 										<li class="ts-tag"><?php echo esc_html( $tag ); ?></li>
@@ -468,21 +491,13 @@ function ts_services_accordion( $args = array() ) {
  * @return string
  */
 function ts_footer_statement( $align = 'left' ) {
-	$w1 = (string) ts_mod( 'ts_footer_word1' );
-	$w2 = (string) ts_mod( 'ts_footer_word2' );
-	$w3 = (string) ts_mod( 'ts_footer_word3' );
-	if ( '' === trim( $w1 . $w2 . $w3 ) ) {
-		return '';
-	}
-	$img = TS_THEME_URI . '/assets/images/';
+	$alt = trim( implode( ' ', array( (string) ts_mod( 'ts_footer_word1' ), (string) ts_mod( 'ts_footer_word2' ), (string) ts_mod( 'ts_footer_word3' ) ) ) );
+	$src = ts_theme_image_url( 'ts_footer_image', 'footer-statement.webp' );
 	return sprintf(
-		'<p class="ts-statement ts-statement--%1$s"><span class="ts-statement__w1">%2$s</span> <span class="ts-statement__w2">%3$s</span> <span class="ts-statement__w3">%4$s</span><img class="ts-statement__obj ts-statement__obj--a" src="%5$s" alt="" width="123" height="123" loading="lazy"><img class="ts-statement__obj ts-statement__obj--b" src="%6$s" alt="" width="174" height="174" loading="lazy"></p>',
+		'<p class="ts-statement ts-statement--%1$s"><img class="ts-statement__img" src="%2$s" alt="%3$s" width="1600" height="555" loading="lazy" decoding="async"></p>',
 		esc_attr( $align ),
-		esc_html( $w1 ),
-		esc_html( $w2 ),
-		esc_html( $w3 ),
-		esc_url( $img . 'footer-magnifier.png' ),
-		esc_url( $img . 'footer-cloud.png' )
+		esc_url( $src ),
+		esc_attr( $alt )
 	);
 }
 
@@ -597,7 +612,7 @@ function ts_image_group( $ids, $eager = false ) {
 	}
 	$html = '<div class="ts-imgs ts-imgs--' . count( $ids ) . '" data-ts-lightbox-group>';
 	foreach ( $ids as $i => $id ) {
-		$wide  = ( 2 === $i ) || ( 1 === count( $ids ) );
+		$wide  = ( 0 === $i && 2 !== count( $ids ) ); // Figma: one wide image, then a pair.
 		$html .= sprintf(
 			'<a class="ts-imgs__item%1$s" href="%2$s" data-ts-lightbox>%3$s</a>',
 			$wide ? ' ts-imgs__item--wide' : '',
