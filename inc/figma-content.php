@@ -192,3 +192,153 @@ function ts_maybe_apply_figma_content() {
 	flush_rewrite_rules( false );
 }
 add_action( 'init', 'ts_maybe_apply_figma_content', 99 );
+
+/**
+ * Import one image shipped in sample-content/figma into the media library (once).
+ *
+ * @param string $file  Path relative to sample-content/figma.
+ * @param string $title Attachment title / alt text.
+ * @return int Attachment ID or 0.
+ */
+function ts_figma_import_file( $file, $title ) {
+	$map = get_option( 'ts_figma_files', array() );
+	if ( isset( $map[ $file ] ) && 'attachment' === get_post_type( $map[ $file ] ) ) {
+		return (int) $map[ $file ];
+	}
+	$path = TS_THEME_DIR . '/sample-content/figma/' . $file;
+	if ( ! file_exists( $path ) ) {
+		return 0;
+	}
+	$upload = wp_upload_bits( basename( $file ), null, file_get_contents( $path ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	if ( ! empty( $upload['error'] ) ) {
+		return 0;
+	}
+	$type = wp_check_filetype( $upload['file'] );
+	$id   = wp_insert_attachment(
+		array(
+			'post_mime_type' => $type['type'],
+			'post_title'     => $title,
+			'post_status'    => 'inherit',
+		),
+		$upload['file']
+	);
+	if ( is_wp_error( $id ) || ! $id ) {
+		return 0;
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $upload['file'] ) );
+	update_post_meta( $id, '_wp_attachment_image_alt', $title );
+	update_post_meta( $id, '_ts_figma', 1 );
+	$map[ $file ] = (int) $id;
+	update_option( 'ts_figma_files', $map, false );
+	return (int) $id;
+}
+
+/**
+ * Import the projects shown on the Figma category pages, a few per request.
+ * Projects already present (same slug) are left alone, so edits are kept.
+ */
+function ts_maybe_import_figma_projects() {
+	$done = get_option( 'ts_figma_projects_done' );
+	if ( $done || ! post_type_exists( 'project' ) || get_transient( 'ts_figma_projects_lock' ) ) {
+		return;
+	}
+	$file = TS_THEME_DIR . '/sample-content/figma/projects.json';
+	if ( ! file_exists( $file ) ) {
+		return;
+	}
+	set_transient( 'ts_figma_projects_lock', 1, 3 * MINUTE_IN_SECONDS );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 120 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+	}
+	ts_ensure_default_terms();
+
+	// Hide the bundled demo projects so only the real work shows.
+	if ( ! get_option( 'ts_figma_demo_hidden' ) ) {
+		$demo = get_posts(
+			array(
+				'post_type'      => 'project',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'meta_key'       => '_ts_demo', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			)
+		);
+		foreach ( $demo as $id ) {
+			wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) );
+		}
+		update_option( 'ts_figma_demo_hidden', 1, false );
+	}
+
+	$projects = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$budget   = 4; // Projects per request; images are the slow part.
+	$start    = time();
+	$total    = 0;
+	foreach ( (array) $projects as $order => $p ) {
+		if ( get_page_by_path( $p['slug'], OBJECT, 'project' ) ) {
+			continue;
+		}
+		if ( $budget <= 0 || time() - $start > 60 ) {
+			$total = -1;
+			break;
+		}
+		--$budget;
+		$ids = array();
+		foreach ( $p['images'] as $n => $img ) {
+			$id = ts_figma_import_file( $img[0], $p['title'] . ' ' . ( $n + 1 ) );
+			if ( $id ) {
+				$ids[] = $id;
+			}
+		}
+		$post_id = wp_insert_post(
+			array(
+				'post_type'   => 'project',
+				'post_status' => 'publish',
+				'post_title'  => $p['title'],
+				'post_name'   => $p['slug'],
+				'menu_order'  => (int) $order,
+			),
+			true
+		);
+		if ( is_wp_error( $post_id ) ) {
+			continue;
+		}
+		update_post_meta( $post_id, '_ts_figma', 1 );
+		if ( $p['description'] ) {
+			update_post_meta( $post_id, '_ts_short_description', wp_slash( $p['description'] ) );
+		}
+		if ( $p['services'] ) {
+			update_post_meta( $post_id, '_ts_services', wp_slash( implode( "\n", $p['services'] ) ) );
+		}
+		if ( $p['stats'] ) {
+			$groups = array_map(
+				static function ( $g ) {
+					return implode( "\n", $g );
+				},
+				$p['stats']
+			);
+			update_post_meta( $post_id, '_ts_story_heading', 'Results' );
+			update_post_meta( $post_id, '_ts_story_text', wp_slash( implode( "\n\n", $groups ) ) );
+		}
+		if ( $ids ) {
+			update_post_meta( $post_id, '_ts_gallery', implode( ',', $ids ) );
+			set_post_thumbnail( $post_id, $ids[0] );
+		}
+		wp_set_object_terms( $post_id, array( $p['category'] ), 'project_category' );
+	}
+	delete_transient( 'ts_figma_projects_lock' );
+	if ( -1 === $total ) {
+		// More to do: continue in the background on another request.
+		wp_remote_get(
+			add_query_arg( 'ts_figma_import', time(), home_url( '/' ) ),
+			array(
+				'blocking'  => false,
+				'timeout'   => 1,
+				'sslverify' => false,
+			)
+		);
+		return;
+	}
+	update_option( 'ts_figma_projects_done', TS_THEME_VERSION );
+}
+add_action( 'init', 'ts_maybe_import_figma_projects', 100 );

@@ -599,32 +599,39 @@ function ts_share_links( $post_id ) {
 }
 
 /**
- * A group of up to three images: two side by side, one wide (Figma 402+402 / 813).
+ * Image grid for a project, in the order the images were added. Large or landscape
+ * images (600px+ wide or wider than 1.4:1) take the full row, the rest sit two per row,
+ * which reproduces the Figma blocks (one wide image, then pairs).
  *
- * @param int[] $ids   Attachment IDs (max 3 used).
+ * @param int[] $ids   Attachment IDs.
  * @param bool  $eager Load the first image eagerly.
  * @return string
  */
 function ts_image_group( $ids, $eager = false ) {
-	$ids = array_slice( $ids, 0, 3 );
+	$ids = array_values( array_filter( array_map( 'intval', (array) $ids ) ) );
 	if ( ! $ids ) {
 		return '';
 	}
-	$html = '<div class="ts-imgs ts-imgs--' . count( $ids ) . '" data-ts-lightbox-group>';
+	$html = '<div class="ts-imgs ts-imgs--flow" data-ts-lightbox-group>';
 	foreach ( $ids as $i => $id ) {
-		$wide  = ( 0 === $i && 2 !== count( $ids ) ); // Figma: one wide image, then a pair.
+		$meta  = wp_get_attachment_metadata( $id );
+		$w     = ! empty( $meta['width'] ) ? (int) $meta['width'] : 0;
+		$h     = ! empty( $meta['height'] ) ? (int) $meta['height'] : 0;
+		$wide  = $w && $h && ( $w >= 600 || ( $w / $h ) >= 1.4 );
+		$style = $w && $h ? sprintf( ' style="aspect-ratio:%d/%d"', $w, $h ) : '';
 		$html .= sprintf(
-			'<a class="ts-imgs__item%1$s" href="%2$s" data-ts-lightbox>%3$s</a>',
+			'<a class="ts-imgs__item%1$s" href="%2$s" data-ts-lightbox%4$s>%3$s</a>',
 			$wide ? ' ts-imgs__item--wide' : '',
 			esc_url( wp_get_attachment_image_url( $id, 'full' ) ),
 			ts_image(
 				$id,
-				$wide ? 'ts-16x9' : 'ts-square',
+				'large',
 				array(
-					'sizes'   => $wide ? '(max-width: 900px) 100vw, 813px' : '(max-width: 600px) 50vw, 402px',
+					'sizes'   => $wide ? '(max-width: 900px) 100vw, 813px' : '(max-width: 600px) 100vw, 402px',
 					'loading' => $eager && 0 === $i ? 'eager' : 'lazy',
 				)
-			)
+			),
+			$style
 		);
 	}
 	return $html . '</div>';
@@ -678,6 +685,13 @@ function ts_project_showcase( $project, $args = array() ) {
 				<?php if ( $desc ) : ?>
 					<p class="ts-showcase__desc"><?php echo esc_html( $desc ); ?></p>
 				<?php endif; ?>
+				<?php $services = ts_project_services( $id ); ?>
+				<?php if ( $services ) : ?>
+					<div class="ts-showcase__services">
+						<<?php echo 'h1' === $level ? 'h2' : 'h3'; ?> class="ts-showcase__services-title"><?php esc_html_e( 'Services', 'typespace' ); ?></<?php echo 'h1' === $level ? 'h2' : 'h3'; ?>>
+						<p><?php echo esc_html( implode( ' | ', $services ) ); ?></p>
+					</div>
+				<?php endif; ?>
 				<?php if ( array_filter( $details ) ) : ?>
 					<dl class="ts-showcase__meta">
 						<?php foreach ( $details as $label => $value ) : ?>
@@ -695,7 +709,7 @@ function ts_project_showcase( $project, $args = array() ) {
 		</div>
 		<div class="ts-showcase__media">
 			<?php
-			echo ts_image_group( array_slice( $images, 0, 3 ), $args['eager'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo ts_image_group( $images, $args['eager'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			if ( $heading || $story ) :
 				?>
 				<div class="ts-showcase__story">
@@ -708,9 +722,6 @@ function ts_project_showcase( $project, $args = array() ) {
 				</div>
 				<?php
 			endif;
-			foreach ( array_chunk( array_slice( $images, 3 ), 3 ) as $group ) {
-				echo ts_image_group( $group ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			}
 			?>
 		</div>
 	</article>
@@ -804,4 +815,150 @@ function ts_layout() {
 		$layout = 'wide';
 	}
 	return apply_filters( 'ts_layout', $layout );
+}
+
+/**
+ * Categories shown with the full-width "results" layout from the Figma
+ * Performances and Film & Motion pages.
+ *
+ * @return string[] Category slugs.
+ */
+function ts_wide_layout_categories() {
+	return (array) apply_filters( 'ts_wide_layout_categories', array( 'performance', 'film-motion' ) );
+}
+
+/**
+ * Parse "Label: Value" lines into stat groups (blank line = new group).
+ *
+ * @param string $text Story text.
+ * @return array[] Groups of [label, value].
+ */
+function ts_parse_stat_groups( $text ) {
+	$groups = array();
+	foreach ( preg_split( '/\R\s*\R/', trim( (string) $text ) ) as $block ) {
+		$group = array();
+		foreach ( preg_split( '/\R/', $block ) as $line ) {
+			$parts = array_map( 'trim', explode( ':', $line, 2 ) );
+			if ( 2 === count( $parts ) && '' !== $parts[0] ) {
+				$group[] = $parts;
+			}
+		}
+		if ( $group ) {
+			$groups[] = $group;
+		}
+	}
+	return $groups;
+}
+
+/**
+ * Stat cards (label above value).
+ *
+ * @param array[] $group [label, value] pairs.
+ * @return string
+ */
+function ts_stat_cards( $group ) {
+	if ( ! $group ) {
+		return '';
+	}
+	$html = '<dl class="ts-statcards" style="--ts-cols:' . count( $group ) . '">';
+	foreach ( $group as $stat ) {
+		$html .= '<div class="ts-statcard"><dt>' . esc_html( $stat[0] ) . '</dt><dd>' . esc_html( $stat[1] ) . '</dd></div>';
+	}
+	return $html . '</dl>';
+}
+
+/**
+ * Full-width project block (Figma Performances / Film & Motion): title and
+ * summary across the page, channel pills, then a portrait + landscape row with
+ * results under the landscape image, and wide images with their own results.
+ *
+ * @param WP_Post $project Project.
+ * @param array   $args    eager (bool).
+ * @return string
+ */
+function ts_project_showcase_wide( $project, $args = array() ) {
+	$id     = $project->ID;
+	$images = ts_project_gallery_ids( $id );
+	$pills  = ts_project_services( $id );
+	$stats  = ts_parse_stat_groups( ts_project_meta( $id, 'story_text' ) );
+	$desc   = ts_project_meta( $id, 'short_description' );
+	$eager  = ! empty( $args['eager'] );
+
+	$shape = static function ( $img ) {
+		$meta = wp_get_attachment_metadata( $img );
+		if ( empty( $meta['width'] ) || empty( $meta['height'] ) ) {
+			return 'landscape';
+		}
+		$r = $meta['width'] / $meta['height'];
+		return $r < 1 ? 'portrait' : ( $r > 2.2 || $meta['width'] > 1100 ? 'full' : 'landscape' );
+	};
+	$img_html = static function ( $img, $class, $first ) use ( $eager ) {
+		return sprintf(
+			'<a class="ts-wide__img %1$s" href="%2$s" data-ts-lightbox>%3$s</a>',
+			esc_attr( $class ),
+			esc_url( wp_get_attachment_image_url( $img, 'full' ) ),
+			ts_image(
+				$img,
+				'large',
+				array(
+					'sizes'   => '(max-width: 900px) 100vw, 916px',
+					'loading' => $eager && $first ? 'eager' : 'lazy',
+				)
+			)
+		);
+	};
+
+	ob_start();
+	?>
+	<article class="ts-showcase ts-showcase--wide" id="project-<?php echo (int) $id; ?>">
+		<h2 class="ts-showcase__title"><a href="<?php echo esc_url( get_permalink( $id ) ); ?>"><?php echo esc_html( get_the_title( $id ) ); ?></a></h2>
+		<?php if ( $desc ) : ?>
+			<p class="ts-showcase__desc"><?php echo esc_html( $desc ); ?></p>
+		<?php endif; ?>
+		<?php if ( $pills ) : ?>
+			<ul class="ts-wide__pills" role="list" style="--ts-cols:<?php echo (int) count( $pills ); ?>">
+				<?php foreach ( $pills as $pill ) : ?>
+					<li><?php echo esc_html( $pill ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+		<div class="ts-wide" data-ts-lightbox-group>
+			<?php
+			$i     = 0;
+			$count = count( $images );
+			$group = 0;
+			while ( $i < $count ) {
+				$s = $shape( $images[ $i ] );
+				if ( 'portrait' === $s && isset( $images[ $i + 1 ] ) && 'landscape' === $shape( $images[ $i + 1 ] ) ) {
+					echo '<div class="ts-wide__row ts-wide__row--split">';
+					echo $img_html( $images[ $i ], 'ts-wide__img--portrait', 0 === $i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo '<div class="ts-wide__side">';
+					echo $img_html( $images[ $i + 1 ], 'ts-wide__img--landscape', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo ts_stat_cards( isset( $stats[ $group ] ) ? $stats[ $group ] : array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo '</div></div>';
+					++$group;
+					$i += 2;
+					continue;
+				}
+				if ( 'portrait' === $s ) {
+					echo '<div class="ts-wide__row ts-wide__row--portraits">';
+					while ( $i < $count && 'portrait' === $shape( $images[ $i ] ) ) {
+						echo $img_html( $images[ $i ], 'ts-wide__img--portrait', 0 === $i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						++$i;
+					}
+					echo '</div>';
+					continue;
+				}
+				echo '<div class="ts-wide__row">';
+				echo $img_html( $images[ $i ], 'ts-wide__img--full', 0 === $i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo ts_stat_cards( isset( $stats[ $group ] ) ? $stats[ $group ] : array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '</div>';
+				++$group;
+				++$i;
+			}
+			?>
+		</div>
+	</article>
+	<?php
+	return (string) ob_get_clean();
 }
