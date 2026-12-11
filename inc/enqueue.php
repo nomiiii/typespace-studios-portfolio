@@ -77,7 +77,9 @@ function ts_font_face() {
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>inter-latin-var.woff2') format('woff2');}
 @font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>familjen-grotesk-latin-var.woff2') format('woff2');}
 @font-face{font-family:'Arimo';font-style:normal;font-weight:400;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>arimo-latin-400.woff2') format('woff2');}
+@font-face{font-family:'Arimo';font-style:normal;font-weight:500;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>arimo-latin-500.woff2') format('woff2');}
 @font-face{font-family:'Gelasio';font-style:italic;font-weight:400;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>gelasio-latin-400-italic.woff2') format('woff2');}
+@font-face{font-family:'Gelasio';font-style:italic;font-weight:500;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>gelasio-latin-500-italic.woff2') format('woff2');}
 @font-face{font-family:'Bai Jamjuree';font-style:normal;font-weight:400;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>bai-jamjuree-latin-400-normal.woff2') format('woff2');}
 @font-face{font-family:'Bai Jamjuree';font-style:normal;font-weight:600;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>bai-jamjuree-latin-600-normal.woff2') format('woff2');}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>dm-sans-latin-var.woff2') format('woff2');}
