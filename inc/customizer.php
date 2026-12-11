@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 function ts_home_section_labels() {
 	return array(
 		'intro'    => __( 'Studio name + hero heading', 'typespace' ),
-		'artwork'  => __( 'Sticker + ribbon artwork', 'typespace' ),
+		'artwork'  => __( 'Coin + ribbon artwork', 'typespace' ),
 		'stats'    => __( 'Stats', 'typespace' ),
 		'clients'  => __( 'Our Clients', 'typespace' ),
 		'services' => __( 'Services accordion', 'typespace' ),
@@ -248,7 +248,7 @@ function ts_customize_register( $wp_customize ) {
 	$add( 'ts_hero_heading', 'ts_intro', __( 'Heading', 'typespace' ), 'textarea', array( 'description' => __( 'Wrap words in {curly braces} to show them as glass chips with the TS arrow (blue, then pink).', 'typespace' ) ) );
 
 	// Artwork.
-	$media( 'ts_sticker_image', 'ts_artwork', __( 'Sticker', 'typespace' ), __( 'Defaults to the Typespace Studios coin.', 'typespace' ) );
+	$media( 'ts_sticker_image', 'ts_artwork', __( 'Coin', 'typespace' ), __( 'Defaults to the spinning Typespace Studios coin (animated WebP, static for reduced motion). An upload replaces it.', 'typespace' ) );
 	$media( 'ts_ribbon_image', 'ts_artwork', __( 'Ribbon', 'typespace' ), __( 'Defaults to the glass ribbon.', 'typespace' ) );
 
 	// Stats & clients.

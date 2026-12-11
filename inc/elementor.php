@@ -81,7 +81,7 @@ function ts_elementor_sync_kit() {
 	$settings = is_array( $settings ) ? $settings : array();
 
 	$settings['system_colors'] = array(
-		array( '_id' => 'primary', 'title' => __( 'Brand pink', 'typespace' ), 'color' => '#E0068B' ),
+		array( '_id' => 'primary', 'title' => __( 'Brand pink', 'typespace' ), 'color' => '#AB066F' ),
 		array( '_id' => 'secondary', 'title' => __( 'Brand blue', 'typespace' ), 'color' => '#1C9AD6' ),
 		array( '_id' => 'text', 'title' => __( 'Text', 'typespace' ), 'color' => '#FFFFFF' ),
 		array( '_id' => 'accent', 'title' => __( 'Accent (pink light)', 'typespace' ), 'color' => '#E82AA1' ),
