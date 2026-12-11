@@ -26,8 +26,8 @@
 	--ts-line: rgba(255, 255, 255, 0.06);
 	--ts-line-strong: rgba(255, 255, 255, 0.14);
 	--ts-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-	--ts-gradient-brand: linear-gradient(90deg, #e0068b 0%, #1c9ad6 100%);
-	--ts-font-stat: 'Bai Jamjuree', var(--ts-font-sans);
+	--ts-gradient-brand: linear-gradient(90deg, #ab066f 0%, #1c9ad6 100%);
+	--ts-font-stat: var(--ts-font-heading, 'Bai Jamjuree', var(--ts-font-sans)); /* live: Apfel Grotezk */
 	--ts-font-meta: 'DM Sans', var(--ts-font-sans);
 
 	/* Layout (1920 canvas: card x32 w480, column x786 w708, rail right 64). */
@@ -98,7 +98,7 @@ button { cursor: pointer; }
 	border-radius: 4px;
 }
 
-::selection { background: var(--ts-color-brand-primary, #e0068b); color: #fff; }
+::selection { background: var(--ts-color-brand-primary, #ab066f); color: #fff; }
 
 .screen-reader-text {
 	border: 0;
@@ -216,15 +216,15 @@ button { cursor: pointer; }
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
-	background: var(--ts-color-brand-primary, #e0068b);
+	background: var(--ts-color-brand-primary, #ab066f);
 	flex: none;
 }
 
 .ts-card-panel__badge .ts-dot { animation: ts-pulse 2s var(--ts-ease) infinite; }
 
 @keyframes ts-pulse {
-	0%, 100% { box-shadow: 0 0 0 0 rgba(224, 6, 139, 0.6); }
-	50% { box-shadow: 0 0 0 5px rgba(224, 6, 139, 0); }
+	0%, 100% { box-shadow: 0 0 0 0 rgba(var(--ts-color-brand-primary-rgb, 171, 6, 111), 0.6); }
+	50% { box-shadow: 0 0 0 5px rgba(var(--ts-color-brand-primary-rgb, 171, 6, 111), 0); }
 }
 
 /* Phone (319 × 339 grey glass) */
@@ -363,7 +363,7 @@ button { cursor: pointer; }
 .ts-card-panel__cta:hover { color: #fff; }
 .ts-card-panel__cta:hover .ts-card-panel__arrow { transform: rotate(45deg); }
 .ts-card-panel__cta:hover .ts-card-panel__label,
-.ts-card-panel__cta:hover .ts-card-panel__arrow { background: var(--ts-color-brand-primary, #e0068b); }
+.ts-card-panel__cta:hover .ts-card-panel__arrow { background: var(--ts-color-brand-primary, #ab066f); }
 
 /* ==========================================================================
    4. Clock (top right) + icon rail (right)
@@ -420,7 +420,7 @@ button { cursor: pointer; }
 }
 
 .ts-rail__link:hover,
-.ts-rail__link.is-current { color: var(--ts-color-brand-primary, #e0068b); }
+.ts-rail__link.is-current { color: var(--ts-color-brand-primary, #ab066f); }
 
 .ts-rail__link.is-current::after {
 	content: "";
@@ -504,9 +504,10 @@ button { cursor: pointer; }
 .ts-hero {
 	max-width: 640px;       /* keeps the Figma line breaks: "We building websites / & brands that people / remember" */
 	margin-top: 24px;
-	font-size: clamp(2.25rem, 1.2rem + 2.6vw, 3.5625rem);
+	font-family: var(--ts-font-hero);   /* live site: Arial; Figma stand-in Arimo */
+	font-size: clamp(2.5rem, 1.571rem + 1.905vw, 3.75rem); /* 40 → 60 (Display/Hero) */
 	font-weight: 400;
-	line-height: 1.12;
+	line-height: 1.0667;    /* 64 / 60 */
 	letter-spacing: -0.01em;
 }
 
@@ -527,9 +528,9 @@ button { cursor: pointer; }
 .ts-chip-word .ts-mark { width: 0.7em; height: auto; }
 
 .ts-chip-word em {
-	font-family: var(--ts-font-display);
-	font-style: normal;
-	font-weight: 600;
+	font-family: var(--ts-font-display); /* Georgia italic, as on the live site */
+	font-style: italic;
+	font-weight: 400;
 	letter-spacing: -0.02em;
 }
 
@@ -548,15 +549,35 @@ button { cursor: pointer; }
 	left: -306px;           /* Figma: ribbon starts at x480, column at x786 */
 	width: 1440px;
 	max-width: none;
+	/* Wipe-in reveal, left to right (Figma "Hero Ribbon" Reveal=Hidden → Visible). */
+	animation: ts-ribbon-reveal var(--ts-duration-ribbon, 2400ms) var(--ts-ease-reveal, cubic-bezier(0.65, 0, 0.35, 1)) 0.2s both;
 }
 
+@keyframes ts-ribbon-reveal {
+	from { clip-path: inset(0 100% 0 0); }
+	to { clip-path: inset(0 0 0 0); }
+}
+
+/* Hero coin: animated WebP spins on its Y axis; CSS adds the float. */
 .ts-artwork__sticker {
 	position: absolute;
 	z-index: 1;
 	top: -35px;
 	left: 33%;              /* Figma: x1020 in a column starting at x786 */
-	width: 279px;
-	animation: ts-float 7s ease-in-out infinite;
+	width: 240px;
+}
+
+.ts-coin {
+	animation: ts-coin-float var(--ts-duration-float, 1600ms) var(--ts-ease-float, ease-in-out) infinite alternate;
+	will-change: transform;
+}
+
+.ts-coin picture,
+.ts-coin__img { display: block; width: 100%; height: auto; }
+
+@keyframes ts-coin-float {
+	from { transform: translate3d(0, 0, 0); }
+	to { transform: translate3d(0, var(--ts-distance-float, 16px), 0); }
 }
 
 /* Stats (175 × 100 boxes) */
@@ -652,7 +673,7 @@ button { cursor: pointer; }
 	font-weight: 700;
 }
 
-.ts-pill-label .ts-icon { color: var(--ts-color-brand-primary, #e0068b); }
+.ts-pill-label .ts-icon { color: var(--ts-color-brand-primary, #ab066f); }
 
 .ts-acc { margin-top: 12px; }
 
@@ -849,11 +870,11 @@ button { cursor: pointer; }
 .ts-field input:focus,
 .ts-field textarea:focus {
 	outline: none;
-	border-bottom-color: var(--ts-color-brand-primary, #e0068b);
+	border-bottom-color: var(--ts-color-brand-primary, #ab066f);
 }
 
 .ts-field input:focus-visible,
-.ts-field textarea:focus-visible { box-shadow: 0 1px 0 0 var(--ts-color-brand-primary, #e0068b); }
+.ts-field textarea:focus-visible { box-shadow: 0 1px 0 0 var(--ts-color-brand-primary, #ab066f); }
 
 .ts-form__footer {
 	display: flex;
@@ -1128,7 +1149,7 @@ button { cursor: pointer; }
 	font-weight: 500;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: var(--ts-color-brand-primary, #e0068b);
+	color: var(--ts-color-brand-primary, #ab066f);
 }
 
 .ts-cs__title,
@@ -1190,8 +1211,8 @@ button { cursor: pointer; }
 
 .ts-testimonial { text-align: center; max-width: 960px; }
 .ts-testimonial__quote { font-family: var(--ts-font-display); font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem); line-height: 1.2; }
-.ts-testimonial__quote p::before { content: "\201C"; color: var(--ts-color-brand-primary, #e0068b); }
-.ts-testimonial__quote p::after { content: "\201D"; color: var(--ts-color-brand-primary, #e0068b); }
+.ts-testimonial__quote p::before { content: "\201C"; color: var(--ts-color-brand-primary, #ab066f); }
+.ts-testimonial__quote p::after { content: "\201D"; color: var(--ts-color-brand-primary, #ab066f); }
 .ts-testimonial__cite { margin-top: 24px; font-size: 15px; color: var(--ts-text-meta); }
 
 .ts-cs-contact .ts-contact { max-width: var(--ts-col-w); margin: 0 auto; }
@@ -1268,7 +1289,7 @@ button { cursor: pointer; }
 	background: transparent;
 	font-size: 17px;
 }
-.ts-search__input:focus { outline: none; border-bottom-color: var(--ts-color-brand-primary, #e0068b); }
+.ts-search__input:focus { outline: none; border-bottom-color: var(--ts-color-brand-primary, #ab066f); }
 .ts-search .ts-button { min-width: 0; }
 
 .ts-comments { margin-top: 80px; }
@@ -1388,6 +1409,7 @@ button { cursor: pointer; }
 	.ts-float-label { font-size: 11px; }
 	.ts-artwork { height: 200px; margin-top: 32px; }
 	.ts-artwork__sticker { width: 150px; left: 50%; margin-left: -75px; top: -16px; }
+	.ts-coin { --ts-distance-float: 10px; }
 	.ts-stat { width: calc(50% - 6px); min-height: 88px; }
 	.ts-stat__value { font-size: 40px; }
 	.ts-stat__label { font-size: 14px; }
@@ -1432,6 +1454,9 @@ button { cursor: pointer; }
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 	}
+	/* Coin shows its static frame (see <picture>), ribbon is shown at once. */
+	.ts-coin,
+	.ts-artwork__ribbon { animation: none !important; clip-path: none; transform: none; }
 }
 
 @media print {

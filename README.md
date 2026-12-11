@@ -94,7 +94,7 @@ There are two ways to build the homepage. Choose either one.
 - **Intro**:
   - tagline ("Creative Agency");
   - the hero heading. Words in `{curly braces}` become the glass chips with the TS arrow, for example `We building {websites} & {brands} that people remember`.
-- **Artwork**: the sticker and ribbon images.
+- **Artwork**: the coin and ribbon images. The default coin spins and floats (see "Hero coin and ribbon" in section 10). Uploading your own coin replaces the animated one.
 - **Stats**: one per line as `value | label`, for example `10+ | Year of Experience`. A trailing `+` or `x` is shown raised.
 - **Services**: the pill label, and whether the first row starts open.
 - **Contact**:
@@ -202,11 +202,23 @@ The templates use Elementor's free **Shortcode** and **Heading** widgets. Text y
 **Fonts** are self-hosted, with no Google requests:
 
 - Inter (UI);
-- Fraunces, standing in for **Ngetic Modern**, the display face in Figma, which is a commercial font;
-- Bai Jamjuree (stats);
 - DM Sans (project text).
 
-To use Ngetic Modern, add its licensed `@font-face` in a child theme and set `--ts-font-display: 'Ngetic Modern', serif;`.
+The rest follow the live site and use system fonts, so nothing extra downloads:
+
+- hero lines: Arial (`--ts-font-hero`);
+- "websites" / "brands" and other accents: Georgia italic (`--ts-font-display`);
+- headings and stats: **Apfel Grotezk** (`--ts-font-heading`). It is a commercial font, so the theme falls back to Inter until you add its licensed `@font-face` in a child theme.
+
+Figma can't use Arial, Georgia or Apfel Grotezk, so its text styles use Arimo, Gelasio and Familjen Grotesk, which have the same metrics or a close look. Ngetic Modern is not used: the live site doesn't load it.
+
+**Hero coin and ribbon**
+
+- The coin is `assets/images/ts-coin.webp`, an animated WebP made from the live site's coin GIF (96 frames, a 3.84s spin on its vertical axis, about 0.8 MB against 4.6 MB for the GIF).
+- CSS floats it 16px up and down, 1.6s each way (`ts-coin-float`). This matches the Figma "Hero Coin" component's Float=Up/Down loop.
+- The ribbon wipes in from left to right over 2.4s (`ts-ribbon-reveal`, a `clip-path` animation), like the Figma "Hero Ribbon" Reveal variant.
+- With **reduced motion** turned on, `<picture>` serves the still coin (`ts-coin-static.webp`), and neither the float nor the wipe runs.
+- Timings are tokens: `--ts-duration-float`, `--ts-duration-coin-spin`, `--ts-duration-ribbon`, `--ts-distance-float` and `--ts-ease-reveal`.
 
 **Accessibility and motion**
 
@@ -229,10 +241,10 @@ All of this is skipped automatically when Yoast, Rank Math, SEOPress, AIOSEO, Th
 ## 12. Known limits
 
 - **Elementor:** only page content is editable in Elementor Free (see section 8). The theme was **not tested with Elementor installed**, because Elementor could not be downloaded in the build environment. The JSON follows Elementor's standard template export format (version 0.4) and uses only free widgets.
-- **Display font:** Fraunces replaces Ngetic Modern (see section 10). Letter widths differ slightly, so the chip words and the footer statement are a little wider than in Figma.
+- **Heading font:** Apfel Grotezk is commercial, so headings and stats use Inter until you add it (see section 10).
 - **Figma assets:**
   - the phone mock-up is built in CSS;
-  - the sticker, ribbon, phone art and 3D footer objects are exported from the Figma file and can be replaced in the Customizer;
+  - the coin, ribbon, phone art and 3D footer objects are exported from the Figma file or the live site, and can be replaced in the Customizer;
   - the "Our Clients" logos are not in the Figma file, so add your own.
 - **Email delivery** depends on your host (see section 1).
 

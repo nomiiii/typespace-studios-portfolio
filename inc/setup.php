@@ -34,7 +34,7 @@ function ts_setup() {
 	add_theme_support(
 		'editor-color-palette',
 		array(
-			array( 'name' => __( 'Brand pink', 'typespace' ), 'slug' => 'brand-primary', 'color' => '#E0068B' ),
+			array( 'name' => __( 'Brand pink', 'typespace' ), 'slug' => 'brand-primary', 'color' => '#AB066F' ),
 			array( 'name' => __( 'Brand blue', 'typespace' ), 'slug' => 'brand-secondary', 'color' => '#1C9AD6' ),
 			array( 'name' => __( 'Background', 'typespace' ), 'slug' => 'background', 'color' => '#0F0F0F' ),
 			array( 'name' => __( 'Surface', 'typespace' ), 'slug' => 'surface', 'color' => '#1C1C1C' ),

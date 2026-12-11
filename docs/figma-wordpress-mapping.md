@@ -15,9 +15,9 @@ Figma file: **TS Portfolio**. The source is the original page "New TS Portfolio"
 | Date / time (2733:6–7) | Top right, 56% white | `ts_clock()` + `main.js` | `.ts-clock` | Phone card › Show date and time |
 | Icon rail (2733:137) | x1816 y436, 40px glass, first icon pink, back-to-top below | `ts_rail()` | `.ts-rail`, `.ts-rail__top` | Appearance › Menus › Primary. A CSS class `icon-<name>` on a menu item sets its icon |
 | Logo circle + "Typespace Studios / Creative Agency" (2733:8–10) | 48px circle at x786 y95 | `ts_brand_block()` · `[ts_brand]` | `.ts-brand` | Site Identity (logo, title) · Intro › Tagline |
-| Hero "We building {websites} & {brands} that people remember" (2733:172–183) | Inter 57; glass chips with the TS arrow in #1B98D5 / #DF068A | `ts_hero_heading_html()` · `[ts_hero]` | `.ts-hero`, `.ts-chip-word--blue/--pink` | Intro › Hero heading (`{word}` = chip) |
-| Sticker (2733:289) | 279×247 at x1020 y395 | `template-parts/home/artwork.php` · `[ts_artwork]` | `.ts-artwork__sticker` | Artwork › Sticker |
-| 3D ribbon (2733:288) | 1440×483 from x480 y430 | same | `.ts-artwork__ribbon` | Artwork › Ribbon |
+| Hero "We building {websites} & {brands} that people remember" (2733:172–183) | Arial 60/64 (Figma Arimo), chip words Georgia italic; glass chips with the TS arrow in #1B98D5 / #DF068A | `ts_hero_heading_html()` · `[ts_hero]` | `.ts-hero`, `.ts-chip-word--blue/--pink` | Intro › Hero heading (`{word}` = chip) |
+| Hero Coin component (01 — Components Library; reference node 3444:172) | 240px, spins on Y (3.84s) and floats 16px (1.6s each way) | `template-parts/home/artwork.php` · `[ts_artwork]`; `assets/images/ts-coin.webp` + `ts-coin-static.webp` | `.ts-coin`, `@keyframes ts-coin-float` | Artwork › Coin |
+| Hero Ribbon component (Reveal=Hidden → Visible) | 1440×483 from x480 y430, wipe-in 2.4s cubic-bezier(.65,0,.35,1) | same | `.ts-artwork__ribbon`, `@keyframes ts-ribbon-reveal` | Artwork › Ribbon |
 | Stats group (2733:90) | 175×100 boxes, #231F20 fill, #848081 stroke, 4×64 bar in #E82AA1, Bai Jamjuree 50 / 16 | `ts_stats_html()` · `[ts_stats]` | `.ts-stat` | Stats (`value \| label` per line) |
 | "Our Clients" (2733:80) | Inter Bold 21, eye icon | `ts_clients_html()` · `[ts_clients]` | `.ts-clients` | Typespace Setup › Client logos |
 | "Services" pill (2733:101) | 122×32, #231F20 | `ts_services_accordion()` · `[ts_services]` | `.ts-pill-label` | Services › Label |
@@ -62,6 +62,23 @@ Figma file: **TS Portfolio**. The source is the original page "New TS Portfolio"
 | Figma | Theme | Note |
 |---|---|---|
 | Inter | Inter (self-hosted variable) | — |
-| Ngetic Modern | Fraunces (self-hosted) | Commercial font, not distributable; swap through `--ts-font-display` |
-| Bai Jamjuree | Bai Jamjuree 400/600 | Stats |
+| Arimo (Display/Hero) | Arial | Live site's hero font; `--ts-font-hero` |
+| Gelasio Italic (Display/Hero Italic) | Georgia italic | Live site's accent font; `--ts-font-display` |
+| Familjen Grotesk (Headings, Stat, Button, Form) | Apfel Grotezk → Inter | Commercial; add it in a child theme; `--ts-font-heading` |
+| Bai Jamjuree | Bai Jamjuree 400/600 | Kept as a fallback only |
 | DM Sans | DM Sans (variable) | Project text |
+
+## 2026-12-11 update — Figma pages 00–05 (auto layout rebuild)
+
+The Figma pages 00 — Design System … 05 — Prototype were rebuilt from Naoman's "Homepage Desktop / Tablet / Mobile" frames (the live-site look). Every frame there uses auto layout. Token names match `design-tokens/tokens.json` and `assets/css/tokens.css`:
+
+| Figma variable | CSS custom property | Value |
+|---|---|---|
+| Color/brand/primary | `--ts-color-brand-primary` | pink/600 #AB066F |
+| Color/brand/accent | `--ts-color-brand-accent` | pink/450 #ED2495 |
+| Color/text/secondary · muted | `--ts-color-text-secondary` · `-muted` | white 72% · 56% |
+| Color/border/subtle · default · strong | `--ts-color-border-*` | white 6% · 8% · 32% |
+| Layout/sidebar/width | `--ts-sidebar-width` | 480 / 400 / 0 |
+| Layout/content/width | `--ts-content-width` | 688 / 640 / 720 / 358 / 328 |
+| Motion/duration/float · coin-spin · ribbon | `--ts-duration-float` · `-coin-spin` · `-ribbon` | 1600 · 3840 · 2400 ms |
+| Motion/distance/float | `--ts-distance-float` | 16px |
