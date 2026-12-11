@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TS_THEME_VERSION', '1.2.0' );
+define( 'TS_THEME_VERSION', '1.2.1' );
 define( 'TS_THEME_DIR', get_template_directory() );
 define( 'TS_THEME_URI', get_template_directory_uri() );
 
@@ -28,6 +28,7 @@ $ts_includes = array(
 	'inc/seo.php',            // Meta description, Open Graph, schema (defers to SEO plugins).
 	'inc/elementor.php',      // Elementor Free compatibility.
 	'inc/demo-content.php',   // Optional sample content importer (Appearance › Typespace Setup).
+	'inc/figma-content.php',  // One-time update: title, rail menu, categories and images as in Figma.
 );
 
 foreach ( $ts_includes as $ts_file ) {

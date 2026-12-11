@@ -171,6 +171,15 @@ function ts_default_terms() {
 			'services'  => "Campaign Strategy\nAd Creative\nA/B Testing\nAnalytics\nReporting",
 			'accordion' => 1,
 		),
+		'the-type-lab'   => array(
+			'name'      => __( 'The Type Lab', 'typespace' ),
+			'title'     => __( 'The Type Lab', 'typespace' ),
+			'icon'      => 'sparkle',
+			'desc'      => __( 'Type experiments, custom lettering and studio side projects.', 'typespace' ),
+			'tags'      => '',
+			'services'  => '',
+			'accordion' => 1,
+		),
 		'web-design'     => array(
 			'name'      => __( 'Web Design', 'typespace' ),
 			'title'     => __( 'Web Design', 'typespace' ),
