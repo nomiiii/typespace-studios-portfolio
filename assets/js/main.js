@@ -266,4 +266,68 @@
 			}
 		} );
 	}() );
+	/* Card greeting: type each word, pause, delete, next (Figma "Isak|"). */
+	each( '[data-ts-words]', function ( el ) {
+		var words;
+		try {
+			words = JSON.parse( el.getAttribute( 'data-ts-words' ) ) || [];
+		} catch ( err ) {
+			words = [];
+		}
+		var out = el.querySelector( '.ts-card__word' );
+		if ( ! out || words.length < 2 || reduceMotion ) {
+			return;
+		}
+		var w = 0;
+		var n = words[ 0 ].length;
+		var deleting = true;
+		function tick() {
+			var word = words[ w ];
+			if ( deleting ) {
+				n--;
+				if ( n <= 0 ) {
+					deleting = false;
+					w = ( w + 1 ) % words.length;
+					word = words[ w ];
+					n = 0;
+				}
+			} else {
+				n++;
+			}
+			out.textContent = word.slice( 0, Math.max( n, 0 ) ) || '​';
+			if ( ! deleting && n >= word.length ) {
+				deleting = true;
+				return setTimeout( tick, 2200 );
+			}
+			setTimeout( tick, deleting ? 60 : 110 );
+		}
+		setTimeout( tick, 2600 );
+	} );
+
+	/* Tablet / phone menu. */
+	each( '[data-ts-menu-toggle]', function ( btn ) {
+		var menu = doc.getElementById( btn.getAttribute( 'aria-controls' ) );
+		if ( ! menu ) {
+			return;
+		}
+		function set( open ) {
+			btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			menu.hidden = ! open;
+			root.classList.toggle( 'ts-menu-open', open );
+		}
+		btn.addEventListener( 'click', function () {
+			set( btn.getAttribute( 'aria-expanded' ) !== 'true' );
+		} );
+		menu.addEventListener( 'click', function ( e ) {
+			if ( e.target.closest( 'a' ) ) {
+				set( false );
+			}
+		} );
+		doc.addEventListener( 'keydown', function ( e ) {
+			if ( 'Escape' === e.key && btn.getAttribute( 'aria-expanded' ) === 'true' ) {
+				set( false );
+				btn.focus();
+			}
+		} );
+	} );
 }() );

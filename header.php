@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 $ts_layout = ts_layout();
 ?>
 <!doctype html>
-<html <?php language_attributes(); ?> class="no-js">
+<html <?php language_attributes(); ?> class="no-js ts-html-<?php echo esc_attr( $ts_layout ); ?>">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,8 +28,11 @@ $ts_layout = ts_layout();
 <span id="top" class="ts-anchor" aria-hidden="true"></span>
 
 <?php
-echo ts_clock(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+if ( ts_mod( 'ts_show_clock' ) ) {
+	echo ts_clock(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
 ts_rail();
+ts_mobile_header();
 ?>
 
 <div class="ts-layout ts-layout--<?php echo esc_attr( $ts_layout ); ?>">

@@ -27,6 +27,7 @@ function ts_asset_version( $relative ) {
 function ts_enqueue_assets() {
 	wp_enqueue_style( 'ts-tokens', TS_THEME_URI . '/assets/css/tokens.css', array(), ts_asset_version( 'assets/css/tokens.css' ) );
 	wp_enqueue_style( 'ts-main', TS_THEME_URI . '/assets/css/main.css', array( 'ts-tokens' ), ts_asset_version( 'assets/css/main.css' ) );
+	wp_enqueue_style( 'ts-figma', TS_THEME_URI . '/assets/css/figma.css', array( 'ts-main' ), ts_asset_version( 'assets/css/figma.css' ) );
 
 	wp_enqueue_script(
 		'ts-main',
@@ -71,11 +72,12 @@ function ts_font_face() {
 	$base = esc_url( TS_THEME_URI . '/assets/fonts/' );
 	?>
 <link rel="preload" href="<?php echo $base; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="<?php echo $base; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?php echo $base; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>familjen-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <style id="ts-fonts">
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>inter-latin-var.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>fraunces-latin-var.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>fraunces-latin-var-italic.woff2') format('woff2');}
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>familjen-grotesk-latin-var.woff2') format('woff2');}
+@font-face{font-family:'Arimo';font-style:normal;font-weight:400;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>arimo-latin-400.woff2') format('woff2');}
+@font-face{font-family:'Gelasio';font-style:italic;font-weight:400;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>gelasio-latin-400-italic.woff2') format('woff2');}
 @font-face{font-family:'Bai Jamjuree';font-style:normal;font-weight:400;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>bai-jamjuree-latin-400-normal.woff2') format('woff2');}
 @font-face{font-family:'Bai Jamjuree';font-style:normal;font-weight:600;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>bai-jamjuree-latin-600-normal.woff2') format('woff2');}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('<?php echo $base; // phpcs:ignore ?>dm-sans-latin-var.woff2') format('woff2');}

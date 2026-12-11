@@ -59,6 +59,9 @@ function ts_contact_block( $heading = '' ) {
 	ob_start();
 	?>
 	<div class="ts-contact" id="contact">
+		<?php if ( ts_mod( 'ts_contact_label' ) ) : ?>
+			<p class="ts-pill-label"><?php echo ts_get_icon( 'send', array( 'size' => 16 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( ts_mod( 'ts_contact_label' ) ); ?></p>
+		<?php endif; ?>
 		<?php if ( $heading ) : ?>
 			<h2 class="ts-contact__title"><?php echo esc_html( $heading ); ?></h2>
 		<?php endif; ?>

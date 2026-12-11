@@ -28,5 +28,5 @@ $ts_img     = TS_THEME_URI . '/assets/images/';
 			</picture>
 		<?php endif; ?>
 	</div>
-	<img class="ts-artwork__ribbon" src="<?php echo esc_url( ts_theme_image_url( 'ts_ribbon_image', 'hero-ribbon.webp' ) ); ?>" alt="" width="1440" height="473" fetchpriority="high" decoding="async">
+	<img class="ts-artwork__ribbon" src="<?php echo esc_url( ts_theme_image_url( 'ts_ribbon_image', 'hero-ribbon.webp' ) ); ?>" alt="" width="1440" height="720" fetchpriority="high" decoding="async">
 </div>

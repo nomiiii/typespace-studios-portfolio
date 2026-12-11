@@ -5,7 +5,7 @@
  * What this does:
  * - Pages built with Elementor render full-width inside the theme header/footer.
  * - A static front page built with Elementor replaces the theme homepage.
- * - Inter, Fraunces, Bai Jamjuree and DM Sans are offered in Elementor's font list as self-hosted
+ * - Inter, Familjen Grotesk, Arimo, Gelasio and DM Sans are offered in Elementor's font list as self-hosted
  *   fonts, so Elementor does not load them from Google.
  * - "Sync design tokens" (Appearance › Typespace Setup) writes the brand
  *   colours, fonts and 708px content width into Elementor's Site Settings.
@@ -47,7 +47,9 @@ add_action( 'init', 'ts_elementor_cpt_support', 20 );
  */
 function ts_elementor_fonts( $fonts ) {
 	$fonts['Inter']        = 'system';
-	$fonts['Fraunces']     = 'system';
+	$fonts['Familjen Grotesk'] = 'system';
+	$fonts['Arimo']            = 'system';
+	$fonts['Gelasio']          = 'system';
 	$fonts['Bai Jamjuree'] = 'system';
 	$fonts['DM Sans']      = 'system';
 	return $fonts;
@@ -110,7 +112,7 @@ function ts_elementor_sync_kit() {
 
 	$settings['system_typography'] = array(
 		array( '_id' => 'primary', 'title' => __( 'Heading (Inter 57)', 'typespace' ), 'typography_typography' => 'custom', 'typography_font_family' => 'Inter', 'typography_font_weight' => '400', 'typography_font_size' => array( 'unit' => 'px', 'size' => 57, 'sizes' => array() ), 'typography_line_height' => array( 'unit' => 'em', 'size' => 1.12, 'sizes' => array() ) ),
-		array( '_id' => 'secondary', 'title' => __( 'Display accent (Fraunces for Ngetic Modern)', 'typespace' ), 'typography_typography' => 'custom', 'typography_font_family' => 'Fraunces', 'typography_font_weight' => '500' ),
+		array( '_id' => 'secondary', 'title' => __( 'Display accent (Georgia italic / Gelasio)', 'typespace' ), 'typography_typography' => 'custom', 'typography_font_family' => 'Gelasio', 'typography_font_weight' => '400' ),
 		array( '_id' => 'text', 'title' => __( 'Body (Inter)', 'typespace' ), 'typography_typography' => 'custom', 'typography_font_family' => 'Inter', 'typography_font_weight' => '400' ),
 		array( '_id' => 'accent', 'title' => __( 'Project meta (DM Sans 17)', 'typespace' ), 'typography_typography' => 'custom', 'typography_font_family' => 'DM Sans', 'typography_font_weight' => '400', 'typography_font_size' => array( 'unit' => 'px', 'size' => 17, 'sizes' => array() ) ),
 	);

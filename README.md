@@ -212,6 +212,18 @@ The rest follow the live site and use system fonts, so nothing extra downloads:
 
 Figma can't use Arial, Georgia or Apfel Grotezk, so its text styles use Arimo, Gelasio and Familjen Grotesk, which have the same metrics or a close look. Ngetic Modern is not used: the live site doesn't load it.
 
+**Matching the Figma frames (v1.2.0)**
+
+The homepage follows the Figma page "New TS Portfolio": Homepage Desktop (3444:123), Homepage Tablet — 768 (3502:155) and Homepage Mobile — 390 (3502:301). The styles are in `assets/css/figma.css`.
+
+- Desktop (1200px and wider) is set in rem. The root font size follows the viewport width, so the page is an exact scale of the Figma frame: 1:1 at a 1440px viewport, and the same as the 1920px canvas at 1920.
+- Tablet (768–1199px) and phone (767px and narrower) use the pixel values from the tablet and mobile frames. On those sizes the studio name and a menu button replace the card and the rail.
+- Bundled defaults from the design:
+  - the card artwork, coin, ribbon and arrows;
+  - the client logos, which you replace in Appearance › Typespace Setup;
+  - the "design with a pulse" artwork, which you can replace in Customizer › Footer.
+- Fonts: Familjen Grotesk (headings), Arimo (hero, the same widths as Arial) and Gelasio Italic (the same widths as Georgia) are self-hosted, so every device shows what Figma shows.
+
 **Hero coin and ribbon**
 
 - The coin is `assets/images/ts-coin.webp`, an animated WebP made from the live site's coin GIF (96 frames, a 3.84s spin on its vertical axis, about 0.8 MB against 4.6 MB for the GIF).
